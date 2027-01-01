@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1D6B4A;
+  --color-on-primary: #FFFFFF;
+  --color-primary-hover: #155238;
+  --color-primary-soft: #EAF4EE;
+  --color-navy: #0E3D2A;
+  --color-on-navy: #FFFFFF;
+  --color-navy-soft: #1D563F;
+  --color-accent: #9A6B16;
+  --color-on-accent: #FFFFFF;
+  --color-accent-soft: #FBF4E4;
+  --color-background: #F6FAF7;
+  --color-on-background: #13261E;
+  --color-surface: #FFFFFF;
+  --color-on-surface: #13261E;
+  --color-surface-subtle: #EDF5F0;
+  --color-border: #D6E5DC;
+  --color-secondary-text: #4D665B;
+  --color-success: #1E7A4C;
+  --color-success-bg: #E8F5EE;
+  --color-warning: #8A5A00;
+  --color-warning-bg: #FFF4DB;
+  --color-error: #B42318;
+  --color-error-bg: #FDECEA;
+
+  --radius-sm: 6px;
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-section-lg: 64px;
+
+  --font-headline: "Cormorant", Georgia, serif;
+  --font-body: "Lato", system-ui, -apple-system, sans-serif;
+  --font-label: "Lato", system-ui, -apple-system, sans-serif;
+
+  --text-headline-xl: 40px;
+  --text-headline-xl--line-height: 48px;
+  --text-headline-xl--letter-spacing: -0.5px;
+  --text-headline-xl--font-weight: 700;
+
+  --text-headline-xl-mobile: 30px;
+  --text-headline-xl-mobile--line-height: 38px;
+  --text-headline-xl-mobile--letter-spacing: -0.25px;
+  --text-headline-xl-mobile--font-weight: 700;
+
+  --text-headline-lg: 28px;
+  --text-headline-lg--line-height: 36px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: 0px;
+  --text-headline-md--font-weight: 600;
+
+  --text-body-md: 16px;
+  --text-body-md--line-height: 26px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 22px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 16px;
+  --text-label-lg--line-height: 22px;
+  --text-label-lg--font-weight: 500;
+
+  --text-label-md: 14px;
+  --text-label-md--line-height: 20px;
+  --text-label-md--font-weight: 500;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.2px;
+  --text-label-sm--font-weight: 500;
+
+  --transition-duration-control: 200ms;
+  --transition-duration-reveal: 500ms;
+}
+
+/* Material Symbols helper */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* JANE 21 — Purposeful Clinical Motion & Elevation */
+.jane-shadow {
+  box-shadow: 0 4px 20px -2px rgba(14, 61, 42, 0.06);
+}
+.jane-card-hover {
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+}
+.jane-card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px -4px rgba(14, 61, 42, 0.12);
+}
+.jane-card-hover:hover .jane-card-img {
+  transform: scale(1.03);
+}
+.jane-card-img {
+  transition: transform 250ms ease-out;
+}
+
+.jane-glass {
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(214, 229, 220, 0.9);
+  box-shadow: 0 8px 24px -4px rgba(14, 61, 42, 0.10);
+}
+
+.jane-bg-botanical {
+  background-image: url("https://lh3.googleusercontent.com/aida/ALJJyrBZhd1Z4aQeYnzfjSGG6YU6h_EFdrshgRylCvuaXN_Ak5psYjE95d3y1qppDdevfO8M16BwnltOY0h2q6YWTP8R1aRq8yd6-29wHDxqSY6iZShr16atN5tKJGuKDJpYcXzAQ-IAFLBKs6uAQEef_iO5PIiIi85qquYMHBmYdUJn52f12CPMFhfVHQV3Wbv8Wzb1TSlIK_uzcv40o7bUOGbExmAAXVdRwzueYUI0urP_Zv4BxGNWeML3");
+}
+
+@keyframes janeFadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes janeFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes janeFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes janeFloatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(6px); }
+}
+@keyframes janeScanBeam {
+  0% { top: 6%; opacity: 0.25; }
+  50% { top: 88%; opacity: 0.9; }
+  100% { top: 6%; opacity: 0.25; }
+}
+@keyframes janeBadgePop {
+  0% { transform: scale(0.92); opacity: 0.7; }
+  60% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes janeChartDraw {
+  from { stroke-dashoffset: 600; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes janeTypingDot {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+  40% { transform: translateY(-4px); opacity: 1; }
+}
+@keyframes janeDragPulse {
+  0%, 100% { border-color: #1D6B4A; background-color: #EAF4EE; }
+  50% { border-color: #9A6B16; background-color: #FBF4E4; }
+}
+
+.anim-fade-up { animation: janeFadeUp 500ms ease-out both; }
+.anim-fade-up-delay { animation: janeFadeUp 500ms ease-out 120ms both; }
+.anim-fade-in { animation: janeFadeIn 550ms ease-out both; }
+.anim-float { animation: janeFloat 4.5s ease-in-out infinite; }
+.anim-float-slow { animation: janeFloatSlow 5.2s ease-in-out infinite; }
+.anim-scan-beam { animation: janeScanBeam 2.4s ease-in-out infinite; }
+.anim-badge-pop { animation: janeBadgePop 420ms ease-out both; }
+.anim-chart-draw {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 0;
+  animation: janeChartDraw 900ms ease-out both;
+}
+.anim-dot-1 { animation: janeTypingDot 1.2s ease-in-out infinite; }
+.anim-dot-2 { animation: janeTypingDot 1.2s ease-in-out 0.18s infinite; }
+.anim-dot-3 { animation: janeTypingDot 1.2s ease-in-out 0.36s infinite; }
+.anim-drag-pulse { animation: janeDragPulse 1.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-fade-up,
+  .anim-fade-up-delay,
+  .anim-fade-in,
+  .anim-float,
+  .anim-float-slow,
+  .anim-scan-beam,
+  .anim-badge-pop,
+  .anim-chart-draw,
+  .anim-dot-1,
+  .anim-dot-2,
+  .anim-dot-3,
+  .anim-drag-pulse,
+  .jane-card-hover,
+  .jane-card-img {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

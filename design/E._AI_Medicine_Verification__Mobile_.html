@@ -1,0 +1,442 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Medicine Verification — JANE 21 (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ba31e7e6bcb95369===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D6B4A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#155238',
+        'primary-soft': '#EAF4EE',
+        'navy': '#0E3D2A',
+        'on-navy': '#FFFFFF',
+        'navy-soft': '#1D563F',
+        'accent': '#9A6B16',
+        'on-accent': '#FFFFFF',
+        'accent-soft': '#FBF4E4',
+        'background': '#F6FAF7',
+        'on-background': '#13261E',
+        'surface': '#FFFFFF',
+        'on-surface': '#13261E',
+        'surface-subtle': '#EDF5F0',
+        'border': '#D6E5DC',
+        'secondary-text': '#4D665B',
+        'success': '#1E7A4C',
+        'success-bg': '#E8F5EE',
+        'warning': '#8A5A00',
+        'warning-bg': '#FFF4DB',
+        'error': '#B42318',
+        'error-bg': '#FDECEA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'control': '10px',
+        'card': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Cormorant"', 'serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-xl': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-xl-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'control': '200ms',
+        'reveal': '500ms',
+      },
+      transitionDelay: {
+        'control': '0ms',
+        'reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'control': 'ease-out',
+        'reveal': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style data-stitch-original-href="a982847a6753433f===../../styles/jane21.css">/* JANE 21 — Purposeful Clinical Motion & Elevation */
+.jane-shadow {
+  box-shadow: 0 4px 20px -2px rgba(14, 61, 42, 0.06);
+}
+.jane-card-hover {
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+}
+.jane-card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px -4px rgba(14, 61, 42, 0.12);
+}
+.jane-card-hover:hover .jane-card-img {
+  transform: scale(1.03);
+}
+.jane-card-img {
+  transition: transform 250ms ease-out;
+}
+
+/* Glassmorphism floating hero cards */
+.jane-glass {
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(214, 229, 220, 0.9);
+  box-shadow: 0 8px 24px -4px rgba(14, 61, 42, 0.10);
+}
+
+/* Keyframes */
+@keyframes janeFadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes janeFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes janeFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes janeFloatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(6px); }
+}
+@keyframes janeScanBeam {
+  0% { top: 6%; opacity: 0.25; }
+  50% { top: 88%; opacity: 0.9; }
+  100% { top: 6%; opacity: 0.25; }
+}
+@keyframes janeBadgePop {
+  0% { transform: scale(0.92); opacity: 0.7; }
+  60% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes janeChartDraw {
+  from { stroke-dashoffset: 600; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes janeTypingDot {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+  40% { transform: translateY(-4px); opacity: 1; }
+}
+@keyframes janeDragPulse {
+  0%, 100% { border-color: #1D6B4A; background-color: #EAF4EE; }
+  50% { border-color: #9A6B16; background-color: #FBF4E4; }
+}
+
+.anim-fade-up { animation: janeFadeUp 500ms ease-out both; }
+.anim-fade-up-delay { animation: janeFadeUp 500ms ease-out 120ms both; }
+.anim-fade-in { animation: janeFadeIn 550ms ease-out both; }
+.anim-float { animation: janeFloat 4.5s ease-in-out infinite; }
+.anim-float-slow { animation: janeFloatSlow 5.2s ease-in-out infinite; }
+.anim-scan-beam { animation: janeScanBeam 2.4s ease-in-out infinite; }
+.anim-badge-pop { animation: janeBadgePop 420ms ease-out both; }
+.anim-chart-draw {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 0;
+  animation: janeChartDraw 900ms ease-out both;
+}
+.anim-dot-1 { animation: janeTypingDot 1.2s ease-in-out infinite; }
+.anim-dot-2 { animation: janeTypingDot 1.2s ease-in-out 0.18s infinite; }
+.anim-dot-3 { animation: janeTypingDot 1.2s ease-in-out 0.36s infinite; }
+.anim-drag-pulse { animation: janeDragPulse 1.4s ease-in-out infinite; }
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .anim-fade-up,
+  .anim-fade-up-delay,
+  .anim-fade-in,
+  .anim-float,
+  .anim-float-slow,
+  .anim-scan-beam,
+  .anim-badge-pop,
+  .anim-chart-draw,
+  .anim-dot-1,
+  .anim-dot-2,
+  .anim-dot-3,
+  .anim-drag-pulse,
+  .jane-card-hover,
+  .jane-card-img {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+</style>
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-40 bg-surface/95 border-b border-border">
+    <div class="px-gutter-md h-[64px] flex items-center justify-between">
+      <a href="../home-mobile/HomeMobile.html" class="inline-flex items-center gap-gutter-sm" aria-label="JANE 21 Home">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDk2S5MbLv6upfLrDljnpX4rpLJTFhOOmeuSns34SWuRAW-vkLp8jkpPGRjl8xVkoCqBL8Y1JAn5Ce6aTbIdzfYA7RPDd-oACdDQSdOZta4pNOOSXg8kLx1_Jgjc4Cn3cKr6zIVHmOEr3l5SO2KQ7Tt8EmDc_WdlHMB4EdumZEKzTYD8XU7gBMI2-2XhFFkcIJs9Sa5smSqKxjaC_Ge3yNZbDM86zZROac1rA6-4Izu0igIfw" alt="JANE 21 logo" class="w-10 h-10 rounded-full object-cover object-top bg-primary-soft border-2 border-accent/60 shrink-0" data-stitch-original-src="bec14aec4cf830e6===../../images/jane21_logo.jpg">
+        <span class="font-headline text-headline-md text-navy">JANE 21</span>
+      </a>
+      <a href="../modules-mobile/ModulesMobile.html" class="min-h-[44px] px-gutter-md inline-flex items-center rounded-control border border-border text-label-md text-navy">Modules</a>
+    </div>
+  </header>
+
+  <main class="flex-1 py-gutter-lg px-gutter-md flex flex-col gap-gutter-md bg-cover bg-center bg-no-repeat" style="background-image: url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrBZhd1Z4aQeYnzfjSGG6YU6h_EFdrshgRylCvuaXN_Ak5psYjE95d3y1qppDdevfO8M16BwnltOY0h2q6YWTP8R1aRq8yd6-29wHDxqSY6iZShr16atN5tKJGuKDJpYcXzAQ-IAFLBKs6uAQEef_iO5PIiIi85qquYMHBmYdUJn52f12CPMFhfVHQV3Wbv8Wzb1TSlIK_uzcv40o7bUOGbExmAAXVdRwzueYUI0urP_Zv4BxGNWeML3&#39;);" data-stitch-original-style="be2d17aa4fcf364a===../../uploads/download-43-2a7ffd.jpg">
+    <div class="bg-surface border border-border rounded-card p-gutter-md jane-shadow flex flex-col gap-gutter-sm">
+      <h1 class="font-headline text-headline-xl-mobile text-navy">AI Medicine Verification</h1>
+      <p class="text-body-sm text-secondary-text">Compare a handwritten prescription with your medicine strip, box, or label.</p>
+    </div>
+
+    <!-- Two stacked upload boxes on mobile -->
+    <section class="bg-surface/95 border border-border rounded-card p-gutter-md jane-shadow flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-navy">Upload two photos</h2>
+        <span id="med-source-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-primary-soft text-primary text-label-sm">Sample</span>
+      </div>
+
+      <!-- 1. Doctor's handwritten prescription -->
+      <div class="border border-border rounded-control p-gutter-md bg-background flex flex-col gap-gutter-sm">
+        <span class="text-label-md text-navy">1. Doctor&#39;s handwritten prescription</span>
+        <input id="rx-file-input" type="file" accept="image/*" class="sr-only">
+        <div id="rx-filled" class="flex flex-col gap-gutter-xs">
+          <div class="relative rounded-sm overflow-hidden border border-border bg-surface h-36 flex items-center justify-center">
+            <img id="rx-preview-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDTB7HiZXZkoJKu9S7XEc0SOvuLojHJ4beFi6rGUHX9acqFSagfrg-SDbUrV0Z5O9LbHNLyFKGK6EdyXp_L4emukV7UVUVnmbtvAYy9AyT8WCynniOcgnrqQkr2lxfZeKIkhiLf_0kteGCQXOkUiGkDboTPLYciOxPiVtG-oJ-oBa9DMVqqIvaG-sIP1emp2qGcYiO_O4bpKEjizfwJ3K0FVXb1w9roobLscKl01RaNmb4Yro5bXeXf_uJ1NKbmQg" alt="Sample handwritten prescription" class="w-full h-full object-cover" data-stitch-original-src="2a59910449b38140===../../images/module_medicine_verify.jpg">
+            <div class="med-scan-beam hidden absolute left-0 right-0 h-1 bg-accent anim-scan-beam"></div>
+          </div>
+          <div class="flex gap-gutter-xs">
+            <button id="rx-replace-btn" type="button" class="flex-1 min-h-[44px] px-gutter-sm border border-border rounded-sm text-label-sm text-primary bg-surface hover:bg-surface-subtle">Replace</button>
+            <button id="rx-remove-btn" type="button" class="flex-1 min-h-[44px] px-gutter-sm border border-border rounded-sm text-label-sm text-error bg-surface hover:bg-error-bg/40">Remove</button>
+          </div>
+        </div>
+        <label id="rx-empty" for="rx-file-input" hidden class="min-h-[112px] border-2 border-dashed border-border rounded-control p-gutter-md text-center flex flex-col items-center justify-center gap-gutter-xs cursor-pointer hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">description</span>
+          <span class="text-label-md text-navy">Upload prescription</span>
+          <span class="text-body-sm text-secondary-text">Tap to choose photo or take picture</span>
+        </label>
+      </div>
+
+      <!-- 2. Medicine strip, box or label -->
+      <div class="border border-border rounded-control p-gutter-md bg-background flex flex-col gap-gutter-sm">
+        <span class="text-label-md text-navy">2. Medicine strip, box or label</span>
+        <input id="pkg-file-input" type="file" accept="image/*" class="sr-only">
+        <div id="pkg-filled" class="flex flex-col gap-gutter-xs">
+          <div class="relative rounded-sm overflow-hidden border border-border bg-surface h-36 flex items-center justify-center">
+            <img id="pkg-preview-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDTB7HiZXZkoJKu9S7XEc0SOvuLojHJ4beFi6rGUHX9acqFSagfrg-SDbUrV0Z5O9LbHNLyFKGK6EdyXp_L4emukV7UVUVnmbtvAYy9AyT8WCynniOcgnrqQkr2lxfZeKIkhiLf_0kteGCQXOkUiGkDboTPLYciOxPiVtG-oJ-oBa9DMVqqIvaG-sIP1emp2qGcYiO_O4bpKEjizfwJ3K0FVXb1w9roobLscKl01RaNmb4Yro5bXeXf_uJ1NKbmQg" alt="Sample medicine strip" class="w-full h-full object-cover" data-stitch-original-src="2a59910449b38140===../../images/module_medicine_verify.jpg">
+            <div class="med-scan-beam hidden absolute left-0 right-0 h-1 bg-accent anim-scan-beam"></div>
+          </div>
+          <div class="flex gap-gutter-xs">
+            <button id="pkg-replace-btn" type="button" class="flex-1 min-h-[44px] px-gutter-sm border border-border rounded-sm text-label-sm text-primary bg-surface hover:bg-surface-subtle">Replace</button>
+            <button id="pkg-remove-btn" type="button" class="flex-1 min-h-[44px] px-gutter-sm border border-border rounded-sm text-label-sm text-error bg-surface hover:bg-error-bg/40">Remove</button>
+          </div>
+        </div>
+        <label id="pkg-empty" for="pkg-file-input" hidden class="min-h-[112px] border-2 border-dashed border-border rounded-control p-gutter-md text-center flex flex-col items-center justify-center gap-gutter-xs cursor-pointer hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">medication</span>
+          <span class="text-label-md text-navy">Upload package</span>
+          <span class="text-body-sm text-secondary-text">Tap to choose photo or take picture</span>
+        </label>
+      </div>
+
+      <button id="med-compare-btn" type="button" class="w-full min-h-[44px] px-gutter-md bg-primary text-on-primary rounded-control text-label-lg hover:bg-primary-hover inline-flex items-center justify-center gap-gutter-sm">
+        <span class="material-symbols-outlined" aria-hidden="true">compare</span>
+        <span>Compare prescription &amp; medicine</span>
+      </button>
+      <p class="text-body-sm text-secondary-text">Active only when both images are uploaded. Never guesses unreadable handwriting.</p>
+    </section>
+
+    <section id="med-empty-res" hidden class="bg-surface/95 border border-border rounded-card p-gutter-lg jane-shadow text-center flex flex-col items-center gap-gutter-sm">
+      <span class="material-symbols-outlined text-primary text-headline-lg" aria-hidden="true">add_photo_alternate</span>
+      <h2 class="font-headline text-headline-md text-navy">Upload both photos to compare</h2>
+      <p class="text-body-sm text-secondary-text">Add both the handwritten prescription and the medicine strip, box, or label above.</p>
+    </section>
+
+    <section id="med-loading-res" hidden class="bg-surface/95 border border-border rounded-card p-gutter-md jane-shadow flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-md text-navy">Reading your images… this can take a little while</h2>
+      <div class="animate-pulse flex flex-col gap-gutter-sm">
+        <div class="h-6 bg-surface-subtle rounded-sm w-1/2"></div>
+        <div class="h-24 bg-surface-subtle rounded-control w-full"></div>
+      </div>
+    </section>
+
+    <section id="med-result-card" class="bg-surface/95 border border-border rounded-card p-gutter-md jane-shadow flex flex-col gap-gutter-md anim-fade-up">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <span class="inline-flex items-center gap-gutter-xs self-start px-gutter-md py-gutter-xs rounded-full bg-success-bg text-success text-label-md anim-badge-pop">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+          <span id="med-result-badge-text">Match • Sample</span>
+        </span>
+        <button id="med-clear-all-btn" type="button" class="min-h-[44px] px-gutter-sm rounded-control border border-border text-label-sm text-primary bg-surface hover:bg-surface-subtle inline-flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">photo_camera</span>
+          <span>Clear photos</span>
+        </button>
+      </div>
+      <p class="text-body-sm text-secondary-text">Name (Metformin), strength (500 mg), and tablet formulation match.</p>
+      <div class="overflow-x-auto border border-border rounded-control">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-subtle text-navy text-label-sm">
+            <tr>
+              <th class="p-gutter-sm border-b border-border">Field</th>
+              <th class="p-gutter-sm border-b border-border">Prescription</th>
+              <th class="p-gutter-sm border-b border-border">Package</th>
+            </tr>
+          </thead>
+          <tbody class="text-body-sm text-on-surface divide-y divide-border">
+            <tr>
+              <td class="p-gutter-sm font-medium text-navy">Name</td>
+              <td class="p-gutter-sm">Metformin</td>
+              <td class="p-gutter-sm">Metformin HCl</td>
+            </tr>
+            <tr>
+              <td class="p-gutter-sm font-medium text-navy">Strength</td>
+              <td class="p-gutter-sm tabular-nums">500 mg</td>
+              <td class="p-gutter-sm tabular-nums">500 mg</td>
+            </tr>
+            <tr>
+              <td class="p-gutter-sm font-medium text-navy">Form</td>
+              <td class="p-gutter-sm">Tablet</td>
+              <td class="p-gutter-sm">Film-coated tab</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="bg-surface-subtle rounded-control p-gutter-sm text-body-sm">
+        <strong>What we read:</strong> Tab Metformin 500 mg — 1 tab <mark class="bg-warning-bg text-warning px-1 rounded-sm">BD after [unclear]</mark>
+      </div>
+      <div role="note" class="p-gutter-sm rounded-control bg-primary-soft border border-border text-navy text-body-sm flex items-start gap-gutter-xs">
+        <span class="material-symbols-outlined text-primary shrink-0 mt-0.5 text-body-md" aria-hidden="true">local_pharmacy</span>
+        <span>Confirm with a pharmacist before taking any medicine.</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-navy text-on-navy border-t border-navy-soft px-gutter-md py-gutter-lg flex flex-col gap-gutter-sm">
+    <span class="font-headline text-headline-md text-on-navy">JANE 21</span>
+    <p class="text-body-sm text-on-navy/90">
+      JANE 21 gives general information only. It is not a diagnosis or medical advice. Confirm with a doctor or pharmacist. In an emergency, seek urgent medical help.
+    </p>
+  </footer>
+
+
+  <script>
+    (function() {
+      var hasRx = true;
+      var hasPkg = true;
+      var isCustom = false;
+
+      var rxInput = document.getElementById('rx-file-input');
+      var pkgInput = document.getElementById('pkg-file-input');
+      var rxFilled = document.getElementById('rx-filled');
+      var pkgFilled = document.getElementById('pkg-filled');
+      var rxEmpty = document.getElementById('rx-empty');
+      var pkgEmpty = document.getElementById('pkg-empty');
+      var rxImg = document.getElementById('rx-preview-img');
+      var pkgImg = document.getElementById('pkg-preview-img');
+
+      var cmpBtn = document.getElementById('med-compare-btn');
+      var emptyRes = document.getElementById('med-empty-res');
+      var loadingRes = document.getElementById('med-loading-res');
+      var resultCard = document.getElementById('med-result-card');
+      var sourceBadge = document.getElementById('med-source-badge');
+      var resultBadgeText = document.getElementById('med-result-badge-text');
+      var beams = document.querySelectorAll('.med-scan-beam');
+
+      function syncState() {
+        rxFilled.hidden = !hasRx;
+        rxEmpty.hidden = hasRx;
+        pkgFilled.hidden = !hasPkg;
+        pkgEmpty.hidden = hasPkg;
+
+        var bothReady = hasRx && hasPkg;
+        cmpBtn.disabled = !bothReady;
+        cmpBtn.classList.toggle('opacity-50', !bothReady);
+        cmpBtn.classList.toggle('cursor-not-allowed', !bothReady);
+
+        if (!bothReady) {
+          loadingRes.hidden = true;
+          resultCard.hidden = true;
+          emptyRes.hidden = false;
+        } else {
+          emptyRes.hidden = true;
+        }
+      }
+
+      function handleFile(input, imgEl, slot) {
+        var file = input.files && input.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function(e) {
+          imgEl.src = e.target.result;
+          if (slot === 'rx') hasRx = true;
+          if (slot === 'pkg') hasPkg = true;
+          isCustom = true;
+          sourceBadge.textContent = 'Uploaded';
+          syncState();
+        };
+        reader.readAsDataURL(file);
+      }
+
+      rxInput.addEventListener('change', function() { handleFile(rxInput, rxImg, 'rx'); });
+      pkgInput.addEventListener('change', function() { handleFile(pkgInput, pkgImg, 'pkg'); });
+
+      document.getElementById('rx-replace-btn').addEventListener('click', function() { rxInput.click(); });
+      document.getElementById('pkg-replace-btn').addEventListener('click', function() { pkgInput.click(); });
+
+      document.getElementById('rx-remove-btn').addEventListener('click', function() {
+        hasRx = false;
+        rxInput.value = '';
+        syncState();
+      });
+
+      document.getElementById('pkg-remove-btn').addEventListener('click', function() {
+        hasPkg = false;
+        pkgInput.value = '';
+        syncState();
+      });
+
+      document.getElementById('med-clear-all-btn').addEventListener('click', function() {
+        hasRx = false;
+        hasPkg = false;
+        rxInput.value = '';
+        pkgInput.value = '';
+        syncState();
+      });
+
+      cmpBtn.addEventListener('click', function() {
+        if (!hasRx || !hasPkg) return;
+        emptyRes.hidden = true;
+        resultCard.hidden = true;
+        loadingRes.hidden = false;
+        beams.forEach(function(b) { b.classList.remove('hidden'); });
+        setTimeout(function() {
+          beams.forEach(function(b) { b.classList.add('hidden'); });
+          loadingRes.hidden = true;
+          resultBadgeText.textContent = isCustom ? 'Match • Uploaded' : 'Match • Sample';
+          resultCard.hidden = false;
+        }, 700);
+      });
+    })();
+  </script>
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span></body></html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to JANE 21 — Login</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ba31e7e6bcb95369===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D6B4A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#155238',
+        'primary-soft': '#EAF4EE',
+        'navy': '#0E3D2A',
+        'on-navy': '#FFFFFF',
+        'navy-soft': '#1D563F',
+        'accent': '#9A6B16',
+        'on-accent': '#FFFFFF',
+        'accent-soft': '#FBF4E4',
+        'background': '#F6FAF7',
+        'on-background': '#13261E',
+        'surface': '#FFFFFF',
+        'on-surface': '#13261E',
+        'surface-subtle': '#EDF5F0',
+        'border': '#D6E5DC',
+        'secondary-text': '#4D665B',
+        'success': '#1E7A4C',
+        'success-bg': '#E8F5EE',
+        'warning': '#8A5A00',
+        'warning-bg': '#FFF4DB',
+        'error': '#B42318',
+        'error-bg': '#FDECEA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'control': '10px',
+        'card': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Cormorant"', 'serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-xl': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-xl-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'control': '200ms',
+        'reveal': '500ms',
+      },
+      transitionDelay: {
+        'control': '0ms',
+        'reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'control': 'ease-out',
+        'reveal': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style data-stitch-original-href="a982847a6753433f===../../styles/jane21.css">/* JANE 21 — Purposeful Clinical Motion & Elevation */
+.jane-shadow {
+  box-shadow: 0 4px 20px -2px rgba(14, 61, 42, 0.06);
+}
+.jane-card-hover {
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+}
+.jane-card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px -4px rgba(14, 61, 42, 0.12);
+}
+.jane-card-hover:hover .jane-card-img {
+  transform: scale(1.03);
+}
+.jane-card-img {
+  transition: transform 250ms ease-out;
+}
+
+/* Glassmorphism floating hero cards */
+.jane-glass {
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(214, 229, 220, 0.9);
+  box-shadow: 0 8px 24px -4px rgba(14, 61, 42, 0.10);
+}
+
+/* Keyframes */
+@keyframes janeFadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes janeFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes janeFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes janeFloatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(6px); }
+}
+@keyframes janeScanBeam {
+  0% { top: 6%; opacity: 0.25; }
+  50% { top: 88%; opacity: 0.9; }
+  100% { top: 6%; opacity: 0.25; }
+}
+@keyframes janeBadgePop {
+  0% { transform: scale(0.92); opacity: 0.7; }
+  60% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes janeChartDraw {
+  from { stroke-dashoffset: 600; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes janeTypingDot {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+  40% { transform: translateY(-4px); opacity: 1; }
+}
+@keyframes janeDragPulse {
+  0%, 100% { border-color: #1D6B4A; background-color: #EAF4EE; }
+  50% { border-color: #9A6B16; background-color: #FBF4E4; }
+}
+
+.anim-fade-up { animation: janeFadeUp 500ms ease-out both; }
+.anim-fade-up-delay { animation: janeFadeUp 500ms ease-out 120ms both; }
+.anim-fade-in { animation: janeFadeIn 550ms ease-out both; }
+.anim-float { animation: janeFloat 4.5s ease-in-out infinite; }
+.anim-float-slow { animation: janeFloatSlow 5.2s ease-in-out infinite; }
+.anim-scan-beam { animation: janeScanBeam 2.4s ease-in-out infinite; }
+.anim-badge-pop { animation: janeBadgePop 420ms ease-out both; }
+.anim-chart-draw {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 0;
+  animation: janeChartDraw 900ms ease-out both;
+}
+.anim-dot-1 { animation: janeTypingDot 1.2s ease-in-out infinite; }
+.anim-dot-2 { animation: janeTypingDot 1.2s ease-in-out 0.18s infinite; }
+.anim-dot-3 { animation: janeTypingDot 1.2s ease-in-out 0.36s infinite; }
+.anim-drag-pulse { animation: janeDragPulse 1.4s ease-in-out infinite; }
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .anim-fade-up,
+  .anim-fade-up-delay,
+  .anim-fade-in,
+  .anim-float,
+  .anim-float-slow,
+  .anim-scan-beam,
+  .anim-badge-pop,
+  .anim-chart-draw,
+  .anim-dot-1,
+  .anim-dot-2,
+  .anim-dot-3,
+  .anim-drag-pulse,
+  .jane-card-hover,
+  .jane-card-img {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+</style>
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+
+  <!-- No header menu on this screen -->
+  <main class="flex-1 flex flex-col justify-center py-gutter-xl bg-cover bg-center bg-no-repeat bg-fixed" style="background-image: url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrBZhd1Z4aQeYnzfjSGG6YU6h_EFdrshgRylCvuaXN_Ak5psYjE95d3y1qppDdevfO8M16BwnltOY0h2q6YWTP8R1aRq8yd6-29wHDxqSY6iZShr16atN5tKJGuKDJpYcXzAQ-IAFLBKs6uAQEef_iO5PIiIi85qquYMHBmYdUJn52f12CPMFhfVHQV3Wbv8Wzb1TSlIK_uzcv40o7bUOGbExmAAXVdRwzueYUI0urP_Zv4BxGNWeML3&#39;);" data-stitch-original-style="be2d17aa4fcf364a===../../uploads/download-43-2a7ffd.jpg">
+    <div class="max-w-[1200px] w-full mx-auto px-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Demo State Switcher -->
+      <div class="bg-surface border border-border rounded-control p-gutter-sm flex flex-wrap items-center gap-gutter-xs self-end" role="region" aria-label="Login state switcher">
+        <span class="text-label-sm text-secondary-text px-gutter-sm">Preview state:</span>
+        <button type="button" data-state="default" class="login-state-btn min-h-[36px] px-gutter-md rounded-control text-label-sm bg-primary text-on-primary" fdprocessedid="brq6oy">Default</button>
+        <button type="button" data-state="empty" class="login-state-btn min-h-[36px] px-gutter-md rounded-control text-label-sm bg-surface-subtle text-navy" fdprocessedid="tsm1ue">Empty field</button>
+        <button type="button" data-state="invalid" class="login-state-btn min-h-[36px] px-gutter-md rounded-control text-label-sm bg-surface-subtle text-navy" fdprocessedid="nm52">Invalid email</button>
+        <button type="button" data-state="focus" class="login-state-btn min-h-[36px] px-gutter-md rounded-control text-label-sm bg-surface-subtle text-navy" fdprocessedid="soq3s">Focus</button>
+        <button type="button" data-state="loading" class="login-state-btn min-h-[36px] px-gutter-md rounded-control text-label-sm bg-surface-subtle text-navy" fdprocessedid="9bnqw">Button loading</button>
+      </div>
+
+      <!-- Split Layout on Desktop: Illustration Left, Centered Card Right -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <!-- Left: Merged Healthcare Clinicians Illustration -->
+        <div class="lg:col-span-6 flex flex-col items-center gap-gutter-md anim-fade-in">
+          <div class="w-full max-w-[400px] mx-auto rounded-card overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYsHuqH2p_giBk9IHVcJbxFiS6VsU2XRWny8srjVEYylV6HrR9nVvqWtVrbqVzpcugTmwnOqf_KRi8UqGOMkPLPoc9tQ_Q4eDDAA91i4PP-5_N3pMDLMfYu_h4jlY4CxUf6DGFwrJ3GUbcRDBtzdFay47RtwR9h3AmMQX01K_31zi09-_5SWAJS4bToXveRPJUy1p7iTgDdrHNaiPMGYSj4sWmK22msSaMpLrTovGDsRST8uDPiiH0QDnUJP0TxWY" alt="Emerald green and gold healthcare clinicians silhouette illustration" class="w-full h-auto object-contain scale-[1.22] mix-blend-multiply" data-stitch-original-src="a0e89c53d8f08145===../../images/login_clinicians_emerald.jpg">
+          </div>
+          <p class="bg-surface/95 border border-border rounded-full px-gutter-md py-gutter-xs text-body-sm text-navy text-center jane-shadow">
+            Educational AI healthcare-support website with six focused modules.
+          </p>
+        </div>
+
+        <!-- Right: Centered Login Card (fades and slides up on load) -->
+        <div class="lg:col-span-6 flex justify-center">
+          <section class="w-full max-w-md bg-surface border border-border rounded-card p-gutter-xl jane-shadow flex flex-col gap-gutter-lg anim-fade-up" aria-labelledby="login-heading">
+            <!-- JANE 21 Logo -->
+            <div class="flex items-center gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDk2S5MbLv6upfLrDljnpX4rpLJTFhOOmeuSns34SWuRAW-vkLp8jkpPGRjl8xVkoCqBL8Y1JAn5Ce6aTbIdzfYA7RPDd-oACdDQSdOZta4pNOOSXg8kLx1_Jgjc4Cn3cKr6zIVHmOEr3l5SO2KQ7Tt8EmDc_WdlHMB4EdumZEKzTYD8XU7gBMI2-2XhFFkcIJs9Sa5smSqKxjaC_Ge3yNZbDM86zZROac1rA6-4Izu0igIfw" alt="JANE 21 logo" class="w-12 h-12 rounded-full object-contain bg-primary-soft border-2 border-accent/60 shrink-0" data-stitch-original-src="bec14aec4cf830e6===../../images/jane21_logo.jpg">
+              <span class="font-headline text-headline-md text-navy">JANE 21</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 id="login-heading" class="font-headline text-headline-xl-mobile lg:text-headline-lg text-navy text-balance">Welcome to JANE 21</h1>
+              <p class="text-body-sm text-secondary-text">Sign in to explore the demo or continue directly to the modules.</p>
+            </div>
+
+            <form id="login-form" class="flex flex-col gap-gutter-md" novalidate>
+              <!-- Email Field -->
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="text-label-md text-navy">Email</span>
+                <input id="login-email" type="email" value="sample.visitor@jane21.demo" placeholder="name@example.com" class="min-h-[44px] px-gutter-md py-gutter-sm bg-surface text-on-surface border border-border rounded-control text-body-md placeholder:text-secondary-text/60 focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none transition-colors duration-control ease-control" fdprocessedid="70cu1q">
+                <span id="email-error" hidden role="alert" class="inline-flex items-center gap-gutter-xs text-body-sm text-error">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">error</span>
+                  <span id="email-error-text">Please enter your email address.</span>
+                </span>
+              </label>
+
+              <!-- Password Field with Show/Hide Icon -->
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="login-password" class="text-label-md text-navy">Password</label>
+                <div class="relative flex items-center">
+                  <input id="login-password" type="password" value="demo-pass-21" placeholder="Enter demo password" class="w-full min-h-[44px] pl-gutter-md pr-12 py-gutter-sm bg-surface text-on-surface border border-border rounded-control text-body-md placeholder:text-secondary-text/60 focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none transition-colors duration-control ease-control" fdprocessedid="yz5aeb">
+                  <button type="button" id="toggle-pw-btn" aria-label="Show password" class="absolute right-1 min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-control text-secondary-text hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" fdprocessedid="yl4kmk">
+                    <span id="toggle-pw-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+                <span id="password-error" hidden role="alert" class="inline-flex items-center gap-gutter-xs text-body-sm text-error">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">error</span>
+                  <span>Please enter a demo password.</span>
+                </span>
+              </div>
+
+              <!-- Primary Button: Log in -->
+              <a href="../user-details/UserDetailsDesktop.html" id="login-submit-btn" class="w-full min-h-[44px] px-gutter-lg py-gutter-sm bg-primary text-on-primary rounded-control text-label-lg hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 transition-colors duration-control ease-control inline-flex items-center justify-center gap-gutter-sm">
+                <span id="login-spinner" hidden class="material-symbols-outlined text-headline-md animate-spin" aria-hidden="true">progress_activity</span>
+                <span id="login-btn-label">Log in</span>
+              </a>
+
+              <!-- Text Button: Continue without login -->
+              <a href="../home/HomeDesktop.html" class="w-full min-h-[44px] px-gutter-lg py-gutter-sm bg-transparent text-accent rounded-control text-label-md hover:bg-accent-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-control ease-control inline-flex items-center justify-center gap-gutter-xs">
+                <span>Continue without login</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </form>
+
+            <!-- Demo Note -->
+            <div class="p-gutter-sm rounded-control bg-surface-subtle border border-border flex items-center gap-gutter-xs text-body-sm text-secondary-text">
+              <span class="material-symbols-outlined text-primary text-body-md shrink-0" aria-hidden="true">info</span>
+              <span>Demo screen only. Do not enter a real password.</span>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-navy text-on-navy border-t border-navy-soft">
+    <div class="max-w-[1200px] mx-auto px-gutter-lg py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDk2S5MbLv6upfLrDljnpX4rpLJTFhOOmeuSns34SWuRAW-vkLp8jkpPGRjl8xVkoCqBL8Y1JAn5Ce6aTbIdzfYA7RPDd-oACdDQSdOZta4pNOOSXg8kLx1_Jgjc4Cn3cKr6zIVHmOEr3l5SO2KQ7Tt8EmDc_WdlHMB4EdumZEKzTYD8XU7gBMI2-2XhFFkcIJs9Sa5smSqKxjaC_Ge3yNZbDM86zZROac1rA6-4Izu0igIfw" alt="JANE 21 logo" class="w-10 h-10 rounded-full object-cover object-top bg-primary-soft border-2 border-accent/60 shrink-0" data-stitch-original-src="bec14aec4cf830e6===../../images/jane21_logo.jpg">
+        <span class="font-headline text-headline-md text-on-navy">JANE 21</span>
+      </div>
+      <p class="text-body-sm text-on-navy/90 max-w-2xl">
+        JANE 21 gives general information only. It is not a diagnosis or medical advice. Confirm with a doctor or pharmacist. In an emergency, seek urgent medical help.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      var emailInput = document.getElementById('login-email');
+      var pwInput = document.getElementById('login-password');
+      var toggleBtn = document.getElementById('toggle-pw-btn');
+      var toggleIcon = document.getElementById('toggle-pw-icon');
+      var emailErr = document.getElementById('email-error');
+      var emailErrText = document.getElementById('email-error-text');
+      var pwErr = document.getElementById('password-error');
+      var submitBtn = document.getElementById('login-submit-btn');
+      var spinner = document.getElementById('login-spinner');
+      var btnLabel = document.getElementById('login-btn-label');
+      var stateBtns = document.querySelectorAll('.login-state-btn');
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function() {
+          var isPw = pwInput.type === 'password';
+          pwInput.type = isPw ? 'text' : 'password';
+          toggleIcon.textContent = isPw ? 'visibility_off' : 'visibility';
+          toggleBtn.setAttribute('aria-label', isPw ? 'Hide password' : 'Show password');
+        });
+      }
+
+      function clearStates() {
+        emailErr.setAttribute('hidden', '');
+        pwErr.setAttribute('hidden', '');
+        emailInput.classList.remove('border-error', 'ring-2', 'ring-accent', 'border-accent');
+        emailInput.classList.add('border-border');
+        pwInput.classList.remove('border-error');
+        pwInput.classList.add('border-border');
+        spinner.setAttribute('hidden', '');
+        btnLabel.textContent = 'Log in';
+        submitBtn.removeAttribute('disabled');
+        submitBtn.classList.remove('opacity-75', 'cursor-wait');
+      }
+
+      stateBtns.forEach(function(b) {
+        b.addEventListener('click', function() {
+          var s = b.getAttribute('data-state');
+          stateBtns.forEach(function(x) {
+            x.className = x === b
+              ? 'login-state-btn min-h-[36px] px-gutter-md rounded-control text-label-sm bg-primary text-on-primary'
+              : 'login-state-btn min-h-[36px] px-gutter-md rounded-control text-label-sm bg-surface-subtle text-navy';
+          });
+          clearStates();
+          if (s === 'empty') {
+            emailInput.value = '';
+            pwInput.value = '';
+            emailInput.classList.replace('border-border', 'border-error');
+            pwInput.classList.replace('border-border', 'border-error');
+            emailErrText.textContent = 'Please enter your email address.';
+            emailErr.removeAttribute('hidden');
+            pwErr.removeAttribute('hidden');
+          } else if (s === 'invalid') {
+            emailInput.value = 'sample-user-invalid';
+            pwInput.value = 'demo-pass-21';
+            emailInput.classList.replace('border-border', 'border-error');
+            emailErrText.textContent = 'Please enter a valid email format (e.g. name@example.com).';
+            emailErr.removeAttribute('hidden');
+          } else if (s === 'focus') {
+            emailInput.value = 'sample.visitor@jane21.demo';
+            pwInput.value = 'demo-pass-21';
+            emailInput.classList.replace('border-border', 'border-accent');
+            emailInput.classList.add('ring-2', 'ring-accent');
+          } else if (s === 'loading') {
+            emailInput.value = 'sample.visitor@jane21.demo';
+            pwInput.value = 'demo-pass-21';
+            spinner.removeAttribute('hidden');
+            btnLabel.textContent = 'Logging in…';
+            submitBtn.setAttribute('disabled', '');
+            submitBtn.classList.add('opacity-75', 'cursor-wait');
+          } else {
+            emailInput.value = 'sample.visitor@jane21.demo';
+            pwInput.value = 'demo-pass-21';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span><span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span></body></html>

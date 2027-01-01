@@ -1,0 +1,446 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Details — JANE 21</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ba31e7e6bcb95369===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D6B4A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#155238',
+        'primary-soft': '#EAF4EE',
+        'navy': '#0E3D2A',
+        'on-navy': '#FFFFFF',
+        'navy-soft': '#1D563F',
+        'accent': '#9A6B16',
+        'on-accent': '#FFFFFF',
+        'accent-soft': '#FBF4E4',
+        'background': '#F6FAF7',
+        'on-background': '#13261E',
+        'surface': '#FFFFFF',
+        'on-surface': '#13261E',
+        'surface-subtle': '#EDF5F0',
+        'border': '#D6E5DC',
+        'secondary-text': '#4D665B',
+        'success': '#1E7A4C',
+        'success-bg': '#E8F5EE',
+        'warning': '#8A5A00',
+        'warning-bg': '#FFF4DB',
+        'error': '#B42318',
+        'error-bg': '#FDECEA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'control': '10px',
+        'card': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Cormorant"', 'serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-xl': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-xl-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'control': '200ms',
+        'reveal': '500ms',
+      },
+      transitionDelay: {
+        'control': '0ms',
+        'reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'control': 'ease-out',
+        'reveal': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style data-stitch-original-href="a982847a6753433f===../../styles/jane21.css">/* JANE 21 — Purposeful Clinical Motion & Elevation */
+.jane-shadow {
+  box-shadow: 0 4px 20px -2px rgba(14, 61, 42, 0.06);
+}
+.jane-card-hover {
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+}
+.jane-card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px -4px rgba(14, 61, 42, 0.12);
+}
+.jane-card-hover:hover .jane-card-img {
+  transform: scale(1.03);
+}
+.jane-card-img {
+  transition: transform 250ms ease-out;
+}
+
+/* Glassmorphism floating hero cards */
+.jane-glass {
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(214, 229, 220, 0.9);
+  box-shadow: 0 8px 24px -4px rgba(14, 61, 42, 0.10);
+}
+
+/* Keyframes */
+@keyframes janeFadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes janeFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes janeFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes janeFloatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(6px); }
+}
+@keyframes janeScanBeam {
+  0% { top: 6%; opacity: 0.25; }
+  50% { top: 88%; opacity: 0.9; }
+  100% { top: 6%; opacity: 0.25; }
+}
+@keyframes janeBadgePop {
+  0% { transform: scale(0.92); opacity: 0.7; }
+  60% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes janeChartDraw {
+  from { stroke-dashoffset: 600; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes janeTypingDot {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+  40% { transform: translateY(-4px); opacity: 1; }
+}
+@keyframes janeDragPulse {
+  0%, 100% { border-color: #1D6B4A; background-color: #EAF4EE; }
+  50% { border-color: #9A6B16; background-color: #FBF4E4; }
+}
+
+.anim-fade-up { animation: janeFadeUp 500ms ease-out both; }
+.anim-fade-up-delay { animation: janeFadeUp 500ms ease-out 120ms both; }
+.anim-fade-in { animation: janeFadeIn 550ms ease-out both; }
+.anim-float { animation: janeFloat 4.5s ease-in-out infinite; }
+.anim-float-slow { animation: janeFloatSlow 5.2s ease-in-out infinite; }
+.anim-scan-beam { animation: janeScanBeam 2.4s ease-in-out infinite; }
+.anim-badge-pop { animation: janeBadgePop 420ms ease-out both; }
+.anim-chart-draw {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 0;
+  animation: janeChartDraw 900ms ease-out both;
+}
+.anim-dot-1 { animation: janeTypingDot 1.2s ease-in-out infinite; }
+.anim-dot-2 { animation: janeTypingDot 1.2s ease-in-out 0.18s infinite; }
+.anim-dot-3 { animation: janeTypingDot 1.2s ease-in-out 0.36s infinite; }
+.anim-drag-pulse { animation: janeDragPulse 1.4s ease-in-out infinite; }
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .anim-fade-up,
+  .anim-fade-up-delay,
+  .anim-fade-in,
+  .anim-float,
+  .anim-float-slow,
+  .anim-scan-beam,
+  .anim-badge-pop,
+  .anim-chart-draw,
+  .anim-dot-1,
+  .anim-dot-2,
+  .anim-dot-3,
+  .anim-drag-pulse,
+  .jane-card-hover,
+  .jane-card-img {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+</style>
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-40 bg-surface/95 border-b border-border">
+    <div class="max-w-[1200px] mx-auto px-gutter-lg h-[72px] flex items-center justify-between gap-gutter-lg">
+      <a href="../home/HomeDesktop.html" class="inline-flex items-center gap-gutter-sm rounded-control p-gutter-xs" aria-label="JANE 21 Home">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDk2S5MbLv6upfLrDljnpX4rpLJTFhOOmeuSns34SWuRAW-vkLp8jkpPGRjl8xVkoCqBL8Y1JAn5Ce6aTbIdzfYA7RPDd-oACdDQSdOZta4pNOOSXg8kLx1_Jgjc4Cn3cKr6zIVHmOEr3l5SO2KQ7Tt8EmDc_WdlHMB4EdumZEKzTYD8XU7gBMI2-2XhFFkcIJs9Sa5smSqKxjaC_Ge3yNZbDM86zZROac1rA6-4Izu0igIfw" alt="JANE 21 logo" class="w-11 h-11 rounded-full object-cover object-top bg-primary-soft border-2 border-accent/60 shrink-0" data-stitch-original-src="bec14aec4cf830e6===../../images/jane21_logo.jpg">
+        <span class="font-headline text-headline-md text-navy">JANE 21</span>
+      </a>
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-sm">
+        <a href="../home/HomeDesktop.html" class="min-h-[44px] px-gutter-md inline-flex items-center rounded-control text-label-md text-on-surface hover:bg-surface-subtle">Home</a>
+        <a href="../modules/ModulesDesktop.html" class="min-h-[44px] px-gutter-md inline-flex items-center rounded-control text-label-md text-on-surface hover:bg-surface-subtle">Modules</a>
+        <a href="../about-safety/AboutSafetyDesktop.html" class="min-h-[44px] px-gutter-md inline-flex items-center rounded-control text-label-md text-on-surface hover:bg-surface-subtle">About and Safety</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 py-gutter-xl bg-cover bg-center bg-no-repeat bg-fixed" style="background-image: url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrBZhd1Z4aQeYnzfjSGG6YU6h_EFdrshgRylCvuaXN_Ak5psYjE95d3y1qppDdevfO8M16BwnltOY0h2q6YWTP8R1aRq8yd6-29wHDxqSY6iZShr16atN5tKJGuKDJpYcXzAQ-IAFLBKs6uAQEef_iO5PIiIi85qquYMHBmYdUJn52f12CPMFhfVHQV3Wbv8Wzb1TSlIK_uzcv40o7bUOGbExmAAXVdRwzueYUI0urP_Zv4BxGNWeML3&#39;);" data-stitch-original-style="be2d17aa4fcf364a===../../uploads/download-43-2a7ffd.jpg">
+    <div class="max-w-[1200px] mx-auto px-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Banner -->
+      <div class="bg-surface border border-border rounded-card p-gutter-lg jane-shadow grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center overflow-hidden">
+        <div class="lg:col-span-9 flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs text-body-sm text-secondary-text">
+              <a href="../home/HomeDesktop.html" class="text-accent hover:underline">Home</a>
+              <span aria-hidden="true">/</span>
+              <span>User Details</span>
+            </nav>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-0.5 rounded-full bg-primary-soft text-primary text-label-sm">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">person</span>
+              <span>Sample Profile</span>
+            </span>
+          </div>
+          <h1 class="font-headline text-headline-xl-mobile lg:text-headline-xl text-navy">User Details</h1>
+          <p class="text-body-md text-secondary-text">Add basic personal details for your JANE 21 demo session. Sample data only—do not enter real medical records.</p>
+        </div>
+        <div class="lg:col-span-3 flex justify-center lg:justify-end">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAUs-T1hsl4iNruVxI4bz4GRBf-uRk1cLUkbgP_aleUn0VbhpBQLr1jIt5eqHec-ftLUtVD6RJXVUdcWXSuuqJvGMsBx5Lqfx3mz6tHvRmbLW-F5A9EvVOmlXPz92JUWH3zLJmMi8J59Xuoudzid6TEuHrl9CnYxf-5fQ8ijOgPVC9Wns3av0S3zC4-C3jXOyG7mYm_uPob9z727sikEU9P1P-dp6OS16yJZLlpr8hrq6YqKbIGRrbmNV11y5omjcVUls8OtA" alt="JANE 21 clinical advisor portrait with glasses, solid emerald outfit, white coat, and clipboard on a plain sage green background" class="w-40 h-40 rounded-card border border-border object-cover object-top bg-primary-soft" data-stitch-original-src="c410afc20c4e536e===../../images/user_details_doctor_green_bg.jpg">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Left: User Details Form -->
+        <section class="lg:col-span-8 bg-surface border border-border rounded-card p-gutter-xl jane-shadow flex flex-col gap-gutter-lg" aria-labelledby="details-form-heading">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="details-form-heading" class="font-headline text-headline-lg text-navy">Personal &amp; basic health information</h2>
+            <p class="text-body-sm text-secondary-text">These details help tailor sample examples across the six educational modules.</p>
+          </div>
+
+          <div id="save-banner" hidden role="status" class="bg-success-bg border border-success/30 rounded-control p-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm text-success text-body-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined shrink-0" aria-hidden="true">check_circle</span>
+              <span>Sample details saved for this demo session.</span>
+            </div>
+            <a href="../home/HomeDesktop.html" class="underline font-bold hover:opacity-80">Continue to Home</a>
+          </div>
+
+          <form id="user-details-form" class="flex flex-col gap-gutter-md" novalidate>
+            <!-- Full Name -->
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="text-label-md text-navy">Full Name</span>
+              <input id="ud-name" type="text" value="Sample Visitor" placeholder="Enter your full name" class="min-h-[44px] px-gutter-md py-gutter-sm bg-surface text-on-surface border border-border rounded-control text-body-md placeholder:text-secondary-text/60 focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none" fdprocessedid="hshws">
+              <span id="name-error" hidden role="alert" class="inline-flex items-center gap-gutter-xs text-body-sm text-error">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">error</span>
+                <span>Please enter a name to continue.</span>
+              </span>
+            </label>
+
+            <!-- Age & Gender -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="text-label-md text-navy">Age</span>
+                <input id="ud-age" type="number" min="1" max="120" value="32" placeholder="e.g., 32" class="min-h-[44px] px-gutter-md py-gutter-sm bg-surface text-on-surface border border-border rounded-control text-body-md tabular-nums focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none" fdprocessedid="k70ev5">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="text-label-md text-navy">Gender</span>
+                <select id="ud-gender" class="min-h-[44px] px-gutter-md py-gutter-sm bg-surface text-on-surface border border-border rounded-control text-body-md focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none" fdprocessedid="icfpta">
+                  <option value="Female" selected>Female</option>
+                  <option value="Male">Male</option>
+                  <option value="Non-binary">Non-binary</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+              </label>
+            </div>
+
+            <!-- Phone & Blood Group -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="text-label-md text-navy">Phone Number</span>
+                <input id="ud-phone" type="tel" value="+1 (555) 014-2100" placeholder="+1 (555) 000-0000" class="min-h-[44px] px-gutter-md py-gutter-sm bg-surface text-on-surface border border-border rounded-control text-body-md tabular-nums focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none" fdprocessedid="20l4as">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="text-label-md text-navy">Blood Group</span>
+                <select id="ud-blood" class="min-h-[44px] px-gutter-md py-gutter-sm bg-surface text-on-surface border border-border rounded-control text-body-md focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none" fdprocessedid="sk3pcj">
+                  <option value="O+" selected>O+</option>
+                  <option value="O-">O-</option>
+                  <option value="A+">A+</option>
+                  <option value="A-">A-</option>
+                  <option value="B+">B+</option>
+                  <option value="B-">B-</option>
+                  <option value="AB+">AB+</option>
+                  <option value="AB-">AB-</option>
+                  <option value="Unknown">Unknown</option>
+                </select>
+              </label>
+            </div>
+
+            <!-- Known Allergies -->
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="text-label-md text-navy">Known Allergies</span>
+              <input id="ud-allergies" type="text" value="None reported (Sample)" placeholder="e.g., Penicillin, peanuts, or none" class="min-h-[44px] px-gutter-md py-gutter-sm bg-surface text-on-surface border border-border rounded-control text-body-md focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none" fdprocessedid="y2x1i9">
+            </label>
+
+            <!-- Ongoing Notes -->
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="text-label-md text-navy">General Health Notes (Optional)</span>
+              <textarea id="ud-notes" rows="3" placeholder="Any general context such as dietary preferences or routine checkups..." class="px-gutter-md py-gutter-sm bg-surface text-on-surface border border-border rounded-control text-body-md focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none">Seasonal pollen sensitivity (Sample)</textarea>
+            </label>
+
+            <!-- Actions -->
+            <div class="pt-gutter-sm flex flex-wrap items-center gap-gutter-md">
+              <button type="submit" class="min-h-[44px] px-gutter-xl py-gutter-sm bg-primary text-on-primary rounded-control text-label-lg hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent inline-flex items-center justify-center gap-gutter-xs" fdprocessedid="n02ncg">
+                <span>Save Details</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+              </button>
+              <a href="../home/HomeDesktop.html" class="min-h-[44px] px-gutter-lg py-gutter-sm rounded-control border border-border text-label-md text-navy hover:bg-surface-subtle inline-flex items-center justify-center">
+                Continue to Home
+              </a>
+            </div>
+          </form>
+        </section>
+
+        <!-- Right: Live Profile Summary + Privacy Notice -->
+        <aside class="lg:col-span-4 flex flex-col gap-gutter-md">
+          <div class="bg-surface border border-border rounded-card p-gutter-lg jane-shadow flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-navy">Profile preview</h2>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-primary-soft text-primary text-label-sm">Sample</span>
+            </div>
+
+            <div class="flex items-center gap-gutter-md">
+              <div id="preview-initials" class="w-14 h-14 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-headline-md shrink-0">SV</div>
+              <div class="flex flex-col">
+                <span id="preview-name" class="font-headline text-headline-md text-navy">Sample Visitor</span>
+                <span id="preview-meta" class="text-body-sm text-secondary-text">32 yrs • Female • O+</span>
+              </div>
+            </div>
+
+            <dl class="border-t border-border pt-gutter-md flex flex-col gap-gutter-sm text-body-sm">
+              <div class="flex justify-between gap-gutter-sm">
+                <dt class="text-secondary-text">Phone</dt>
+                <dd id="preview-phone" class="text-navy font-medium tabular-nums">+1 (555) 014-2100</dd>
+              </div>
+              <div class="flex justify-between gap-gutter-sm">
+                <dt class="text-secondary-text">Allergies</dt>
+                <dd id="preview-allergies" class="text-navy font-medium text-right">None reported (Sample)</dd>
+              </div>
+              <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-border">
+                <dt class="text-secondary-text">Notes</dt>
+                <dd id="preview-notes" class="text-navy">Seasonal pollen sensitivity (Sample)</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="bg-primary-soft border border-primary/20 rounded-card p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm text-primary">
+              <span class="material-symbols-outlined shrink-0" aria-hidden="true">shield</span>
+              <h2 class="font-headline text-headline-md text-navy">Demo privacy notice</h2>
+            </div>
+            <p class="text-body-sm text-secondary-text">
+              Details entered here stay in this local demo preview only. JANE 21 does not store real patient records or provide medical diagnoses.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-navy text-on-navy border-t border-navy-soft">
+    <div class="max-w-[1200px] mx-auto px-gutter-lg py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDk2S5MbLv6upfLrDljnpX4rpLJTFhOOmeuSns34SWuRAW-vkLp8jkpPGRjl8xVkoCqBL8Y1JAn5Ce6aTbIdzfYA7RPDd-oACdDQSdOZta4pNOOSXg8kLx1_Jgjc4Cn3cKr6zIVHmOEr3l5SO2KQ7Tt8EmDc_WdlHMB4EdumZEKzTYD8XU7gBMI2-2XhFFkcIJs9Sa5smSqKxjaC_Ge3yNZbDM86zZROac1rA6-4Izu0igIfw" alt="JANE 21 logo" class="w-10 h-10 rounded-full object-cover object-top bg-primary-soft border-2 border-accent/60 shrink-0" data-stitch-original-src="bec14aec4cf830e6===../../images/jane21_logo.jpg">
+        <span class="font-headline text-headline-md text-on-navy">JANE 21</span>
+      </div>
+      <p class="text-body-sm text-on-navy/90 max-w-2xl">
+        JANE 21 gives general information only. It is not a diagnosis or medical advice. Confirm with a doctor or pharmacist. In an emergency, seek urgent medical help.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      var nameIn = document.getElementById('ud-name');
+      var ageIn = document.getElementById('ud-age');
+      var genderIn = document.getElementById('ud-gender');
+      var phoneIn = document.getElementById('ud-phone');
+      var bloodIn = document.getElementById('ud-blood');
+      var allergiesIn = document.getElementById('ud-allergies');
+      var notesIn = document.getElementById('ud-notes');
+
+      var pInitials = document.getElementById('preview-initials');
+      var pName = document.getElementById('preview-name');
+      var pMeta = document.getElementById('preview-meta');
+      var pPhone = document.getElementById('preview-phone');
+      var pAllergies = document.getElementById('preview-allergies');
+      var pNotes = document.getElementById('preview-notes');
+
+      var form = document.getElementById('user-details-form');
+      var nameErr = document.getElementById('name-error');
+      var saveBanner = document.getElementById('save-banner');
+
+      function updatePreview() {
+        var name = (nameIn.value || '').trim() || 'Sample Visitor';
+        var parts = name.split(/\s+/);
+        var initials = parts.length > 1
+          ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+          : name.slice(0, 2).toUpperCase();
+        pInitials.textContent = initials;
+        pName.textContent = name;
+        var age = (ageIn.value || '').trim() || '—';
+        pMeta.textContent = age + ' yrs • ' + genderIn.value + ' • ' + bloodIn.value;
+        pPhone.textContent = (phoneIn.value || '').trim() || 'Not provided';
+        pAllergies.textContent = (allergiesIn.value || '').trim() || 'None reported';
+        pNotes.textContent = (notesIn.value || '').trim() || 'No notes added';
+      }
+
+      [nameIn, ageIn, genderIn, phoneIn, bloodIn, allergiesIn, notesIn].forEach(function(el) {
+        el.addEventListener('input', updatePreview);
+        el.addEventListener('change', updatePreview);
+      });
+
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          if (!nameIn.value.trim()) {
+            nameErr.removeAttribute('hidden');
+            nameIn.focus();
+            return;
+          }
+          nameErr.setAttribute('hidden', '');
+          saveBanner.removeAttribute('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span><span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span></body></html>

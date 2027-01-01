@@ -1,0 +1,6 @@
+{
+  "name": "JANE 21",
+  "description": "Educational AI healthcare-support web application with six focused modules for skin analysis, medicine verification, lab report review, health monitoring, nutrition guidance, and general medical Q&A.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

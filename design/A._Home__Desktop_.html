@@ -1,0 +1,590 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JANE 21 — Understand Your Health Information More Clearly</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ba31e7e6bcb95369===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D6B4A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#155238',
+        'primary-soft': '#EAF4EE',
+        'navy': '#0E3D2A',
+        'on-navy': '#FFFFFF',
+        'navy-soft': '#1D563F',
+        'accent': '#9A6B16',
+        'on-accent': '#FFFFFF',
+        'accent-soft': '#FBF4E4',
+        'background': '#F6FAF7',
+        'on-background': '#13261E',
+        'surface': '#FFFFFF',
+        'on-surface': '#13261E',
+        'surface-subtle': '#EDF5F0',
+        'border': '#D6E5DC',
+        'secondary-text': '#4D665B',
+        'success': '#1E7A4C',
+        'success-bg': '#E8F5EE',
+        'warning': '#8A5A00',
+        'warning-bg': '#FFF4DB',
+        'error': '#B42318',
+        'error-bg': '#FDECEA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'control': '10px',
+        'card': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Cormorant"', 'serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-xl': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-xl-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'control': '200ms',
+        'reveal': '500ms',
+      },
+      transitionDelay: {
+        'control': '0ms',
+        'reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'control': 'ease-out',
+        'reveal': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style data-stitch-original-href="a982847a6753433f===../../styles/jane21.css">/* JANE 21 — Purposeful Clinical Motion & Elevation */
+.jane-shadow {
+  box-shadow: 0 4px 20px -2px rgba(14, 61, 42, 0.06);
+}
+.jane-card-hover {
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+}
+.jane-card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px -4px rgba(14, 61, 42, 0.12);
+}
+.jane-card-hover:hover .jane-card-img {
+  transform: scale(1.03);
+}
+.jane-card-img {
+  transition: transform 250ms ease-out;
+}
+
+/* Glassmorphism floating hero cards */
+.jane-glass {
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(214, 229, 220, 0.9);
+  box-shadow: 0 8px 24px -4px rgba(14, 61, 42, 0.10);
+}
+
+/* Keyframes */
+@keyframes janeFadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes janeFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes janeFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes janeFloatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(6px); }
+}
+@keyframes janeScanBeam {
+  0% { top: 6%; opacity: 0.25; }
+  50% { top: 88%; opacity: 0.9; }
+  100% { top: 6%; opacity: 0.25; }
+}
+@keyframes janeBadgePop {
+  0% { transform: scale(0.92); opacity: 0.7; }
+  60% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes janeChartDraw {
+  from { stroke-dashoffset: 600; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes janeTypingDot {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+  40% { transform: translateY(-4px); opacity: 1; }
+}
+@keyframes janeDragPulse {
+  0%, 100% { border-color: #1D6B4A; background-color: #EAF4EE; }
+  50% { border-color: #9A6B16; background-color: #FBF4E4; }
+}
+
+.anim-fade-up { animation: janeFadeUp 500ms ease-out both; }
+.anim-fade-up-delay { animation: janeFadeUp 500ms ease-out 120ms both; }
+.anim-fade-in { animation: janeFadeIn 550ms ease-out both; }
+.anim-float { animation: janeFloat 4.5s ease-in-out infinite; }
+.anim-float-slow { animation: janeFloatSlow 5.2s ease-in-out infinite; }
+.anim-scan-beam { animation: janeScanBeam 2.4s ease-in-out infinite; }
+.anim-badge-pop { animation: janeBadgePop 420ms ease-out both; }
+.anim-chart-draw {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 0;
+  animation: janeChartDraw 900ms ease-out both;
+}
+.anim-dot-1 { animation: janeTypingDot 1.2s ease-in-out infinite; }
+.anim-dot-2 { animation: janeTypingDot 1.2s ease-in-out 0.18s infinite; }
+.anim-dot-3 { animation: janeTypingDot 1.2s ease-in-out 0.36s infinite; }
+.anim-drag-pulse { animation: janeDragPulse 1.4s ease-in-out infinite; }
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .anim-fade-up,
+  .anim-fade-up-delay,
+  .anim-fade-in,
+  .anim-float,
+  .anim-float-slow,
+  .anim-scan-beam,
+  .anim-badge-pop,
+  .anim-chart-draw,
+  .anim-dot-1,
+  .anim-dot-2,
+  .anim-dot-3,
+  .anim-drag-pulse,
+  .jane-card-hover,
+  .jane-card-img {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+</style>
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-surface/95 border-b border-border">
+    <div class="max-w-[1200px] mx-auto px-gutter-lg h-[72px] flex items-center justify-between gap-gutter-lg">
+      <a href="../home/HomeDesktop.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-control p-gutter-xs" aria-label="JANE 21 Home">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDk2S5MbLv6upfLrDljnpX4rpLJTFhOOmeuSns34SWuRAW-vkLp8jkpPGRjl8xVkoCqBL8Y1JAn5Ce6aTbIdzfYA7RPDd-oACdDQSdOZta4pNOOSXg8kLx1_Jgjc4Cn3cKr6zIVHmOEr3l5SO2KQ7Tt8EmDc_WdlHMB4EdumZEKzTYD8XU7gBMI2-2XhFFkcIJs9Sa5smSqKxjaC_Ge3yNZbDM86zZROac1rA6-4Izu0igIfw" alt="JANE 21 logo" class="w-11 h-11 rounded-full object-cover object-top bg-primary-soft border-2 border-accent/60 shrink-0" data-stitch-original-src="bec14aec4cf830e6===../../images/jane21_logo.jpg">
+        <span class="font-headline text-headline-md text-navy tracking-tight">JANE 21</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-sm">
+        <a href="../home/HomeDesktop.html" class="min-h-[44px] px-gutter-md inline-flex items-center rounded-control text-label-md text-primary bg-primary-soft" aria-current="page">Home</a>
+        <div class="relative group">
+          <a href="../modules/ModulesDesktop.html" class="min-h-[44px] px-gutter-md inline-flex items-center gap-gutter-xs rounded-control text-label-md text-on-surface hover:bg-surface-subtle transition-colors duration-control ease-control">
+            <span>Modules</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+          </a>
+          <div class="hidden group-hover:block group-focus-within:block absolute left-0 top-full pt-gutter-xs w-72 z-50">
+            <div class="bg-surface border border-border rounded-card p-gutter-sm jane-shadow flex flex-col gap-gutter-xs">
+              <a href="../skin-analysis/SkinAnalysisDesktop.html" class="min-h-[44px] px-gutter-md py-gutter-sm rounded-control text-body-sm text-on-surface hover:bg-primary-soft hover:text-primary flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">dermatology</span>
+                <span>AI Skin Disease Analysis</span>
+              </a>
+              <a href="../medicine-verification/MedicineVerificationDesktop.html" class="min-h-[44px] px-gutter-md py-gutter-sm rounded-control text-body-sm text-on-surface hover:bg-primary-soft hover:text-primary flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">medication</span>
+                <span>AI Medicine Verification</span>
+              </a>
+              <a href="../report-verification/ReportVerificationDesktop.html" class="min-h-[44px] px-gutter-md py-gutter-sm rounded-control text-body-sm text-on-surface hover:bg-primary-soft hover:text-primary flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">lab_profile</span>
+                <span>AI Medical Report Verification</span>
+              </a>
+              <a href="../health-monitoring/HealthMonitoringDesktop.html" class="min-h-[44px] px-gutter-md py-gutter-sm rounded-control text-body-sm text-on-surface hover:bg-primary-soft hover:text-primary flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">monitoring</span>
+                <span>AI Health Monitoring</span>
+              </a>
+              <a href="../nutrition-advisor/NutritionAdvisorDesktop.html" class="min-h-[44px] px-gutter-md py-gutter-sm rounded-control text-body-sm text-on-surface hover:bg-primary-soft hover:text-primary flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">nutrition</span>
+                <span>AI Food &amp; Nutrition Advisor</span>
+              </a>
+              <a href="../medical-assistant/MedicalAssistantDesktop.html" class="min-h-[44px] px-gutter-md py-gutter-sm rounded-control text-body-sm text-on-surface hover:bg-primary-soft hover:text-primary flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">chat</span>
+                <span>AI Medical Assistant</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <a href="../about-safety/AboutSafetyDesktop.html" class="min-h-[44px] px-gutter-md inline-flex items-center rounded-control text-label-md text-on-surface hover:bg-surface-subtle transition-colors duration-control ease-control">About and Safety</a>
+      </nav>
+
+      <button type="button" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" class="md:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-control border border-border text-navy hover:bg-surface-subtle">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <div id="mobile-menu" hidden class="md:hidden bg-surface border-t border-border px-gutter-lg py-gutter-md flex flex-col gap-gutter-xs">
+      <a href="../home/HomeDesktop.html" class="min-h-[44px] px-gutter-md flex items-center rounded-control text-label-md text-primary bg-primary-soft">Home</a>
+      <a href="../modules/ModulesDesktop.html" class="min-h-[44px] px-gutter-md flex items-center rounded-control text-label-md text-on-surface">Modules</a>
+      <a href="../about-safety/AboutSafetyDesktop.html" class="min-h-[44px] px-gutter-md flex items-center rounded-control text-label-md text-on-surface">About and Safety</a>
+    </div>
+  </header>
+
+  <main class="flex-1 bg-[length:100%_auto] bg-top bg-repeat-y" style="background-image: url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrBZhd1Z4aQeYnzfjSGG6YU6h_EFdrshgRylCvuaXN_Ak5psYjE95d3y1qppDdevfO8M16BwnltOY0h2q6YWTP8R1aRq8yd6-29wHDxqSY6iZShr16atN5tKJGuKDJpYcXzAQ-IAFLBKs6uAQEef_iO5PIiIi85qquYMHBmYdUJn52f12CPMFhfVHQV3Wbv8Wzb1TSlIK_uzcv40o7bUOGbExmAAXVdRwzueYUI0urP_Zv4BxGNWeML3&#39;);" data-stitch-original-style="be2d17aa4fcf364a===../../uploads/download-43-2a7ffd.jpg">
+    <!-- 1. Hero Section -->
+    <section class="py-section-lg bg-surface/70 border-b border-border">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg anim-fade-up">
+          <div class="inline-flex items-center gap-gutter-xs self-start px-gutter-md py-gutter-xs rounded-full bg-primary-soft text-primary text-label-sm">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified_user</span>
+            <span>Educational AI Healthcare Support</span>
+          </div>
+          <h1 class="font-headline text-headline-xl-mobile lg:text-headline-xl text-navy text-balance">
+            Understand your health information more clearly
+          </h1>
+          <p class="text-body-md text-secondary-text max-w-prose text-pretty">
+            JANE 21 brings six calm, plain-language AI tools together to help you review skin concerns, compare prescriptions with medicine packs, read lab reports, track values over time, and explore general nutrition guidance.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="#modules-grid" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="group inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm bg-primary text-on-primary rounded-control text-label-lg hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 transition-colors duration-control ease-control">
+              <span data-design-text-token="label-lg">Explore modules</span>
+              <span class="material-symbols-outlined text-headline-md transition-transform duration-control ease-control group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="#how-it-works" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm bg-surface text-primary border border-border rounded-control text-label-lg hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 transition-colors duration-control ease-control">
+              <span data-design-text-token="label-lg">How it works</span>
+            </a>
+          </div>
+          <p class="text-body-sm text-secondary-text flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">info</span>
+            <span>Informational only — does not diagnose or replace a doctor or pharmacist.</span>
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 relative anim-fade-in">
+          <div class="relative rounded-card overflow-hidden border border-border jane-shadow bg-surface-subtle">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnKaCLmd-NWxxyub2K9gemACR6sT8topjwTsFmU1z1DFh1v4vw6tWcR7zFT-bK_Msg6m0_VE-3-QvtjPoPkKVeAnIzWFj5ShQmllnqFslXA88hhnO7bCRscPM5MWLT9kArRbd0dxF4rBfDDI6R6ZdpIiFJJYWOdmh6dwD5YKSUgAa8iRGOYtI7NfFl2FS3302rD9uV9neNl6mkPulEIdU0pjYrKM-jAdRXJ6TuuVjwev34cAHs0p2Irf9HZg" alt="Anime doctor illustration in emerald-and-gold clinical palette" class="w-full h-auto object-cover object-top aspect-[4/3] scale-105 anim-float" data-stitch-original-src="8fc1c191654c6aaa===../../images/hero_doctor_emerald.jpg">
+            <div class="pointer-events-none absolute inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-primary/75 to-transparent anim-scan-beam" aria-hidden="true"></div>
+
+            <!-- Floating Glass Cards -->
+            
+            
+            
+            <div class="hidden sm:flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-control jane-glass bottom-6 right-4 absolute anim-float">
+              
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Six Large Module Cards -->
+    <section id="modules-grid" class="py-section-lg">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm max-w-2xl">
+          <h2 class="font-headline text-headline-lg text-navy">Six focused healthcare-support modules</h2>
+          <p class="text-body-md text-secondary-text">Choose the tool that matches what you want to understand today. No account or sign-in required.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Module 1: Skin -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group bg-surface/90 border border-border rounded-card p-gutter-lg jane-shadow jane-card-hover flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="rounded-control overflow-hidden border border-border bg-surface-subtle aspect-[4/3]">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4tVbIuG85ESwFmQSD7fi-ANGVCWIgtBzTVGQcnlaubj7O30oSnabWzLeG1XmlhvOlY9zlASVBLFAObYPBh2e862JamMS21MWcAQiM6T4a5x3MtsND4mqdBkAvwLzIoIxpDu2kmLYtOhzcwPHruXTKtSOB0sQKmZdf8OdIzzyjRLUXoHCLvU3Chdv13B2a6t8hLW7-cjbywXAtvEfIRLuIcZn5GXpAncXmD1DNUpb3y_YZRgIUEEUs" alt="Phone camera scanning a healthy forearm with a soft teal scan frame" class="w-full h-full object-cover jane-card-img" data-stitch-original-src="469c461bb2de0962===../../images/module_skin_scan.jpg">
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-10 h-10 rounded-control bg-primary-soft flex items-center justify-center shrink-0">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="#EAF4EE" stroke="#1D6B4A" stroke-width="1.8"></rect><circle cx="12" cy="12" r="4" fill="#FBF4E4" stroke="#9A6B16" stroke-width="1.8"></circle></svg>
+                </div>
+                <h3 class="font-headline text-headline-md text-navy">AI Skin Disease Analysis</h3>
+              </div>
+              <p class="text-body-sm text-secondary-text">Upload one clear photo and symptom notes to review possible explanations and warning signs.</p>
+            </div>
+            <a href="../skin-analysis/SkinAnalysisDesktop.html" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm bg-primary text-on-primary rounded-control text-label-md hover:bg-primary-hover transition-colors duration-control ease-control self-start">
+              <span>Open</span>
+              <span class="material-symbols-outlined text-body-md transition-transform duration-control ease-control group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- Module 2: Medicine -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group bg-surface/90 border border-border rounded-card p-gutter-lg jane-shadow jane-card-hover flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="rounded-control overflow-hidden border border-border bg-surface-subtle aspect-[4/3]">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDTB7HiZXZkoJKu9S7XEc0SOvuLojHJ4beFi6rGUHX9acqFSagfrg-SDbUrV0Z5O9LbHNLyFKGK6EdyXp_L4emukV7UVUVnmbtvAYy9AyT8WCynniOcgnrqQkr2lxfZeKIkhiLf_0kteGCQXOkUiGkDboTPLYciOxPiVtG-oJ-oBa9DMVqqIvaG-sIP1emp2qGcYiO_O4bpKEjizfwJ3K0FVXb1w9roobLscKl01RaNmb4Yro5bXeXf_uJ1NKbmQg" alt="Prescription sheet and unbranded medicine strip linked by a comparison line" class="w-full h-full object-cover jane-card-img" data-stitch-original-src="2a59910449b38140===../../images/module_medicine_verify.jpg">
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-10 h-10 rounded-control bg-primary-soft flex items-center justify-center shrink-0">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="6" fill="#EAF4EE" stroke="#1D6B4A" stroke-width="1.8"></rect><path d="M12 6V18" stroke="#9A6B16" stroke-width="1.8"></path></svg>
+                </div>
+                <h3 class="font-headline text-headline-md text-navy">AI Medicine Verification</h3>
+              </div>
+              <p class="text-body-sm text-secondary-text">Compare a handwritten prescription photo against your medicine strip, box, or label.</p>
+            </div>
+            <a href="../medicine-verification/MedicineVerificationDesktop.html" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm bg-primary text-on-primary rounded-control text-label-md hover:bg-primary-hover transition-colors duration-control ease-control self-start">
+              <span>Open</span>
+              <span class="material-symbols-outlined text-body-md transition-transform duration-control ease-control group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- Module 3: Report -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group bg-surface/90 border border-border rounded-card p-gutter-lg jane-shadow jane-card-hover flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="rounded-control overflow-hidden border border-border bg-surface-subtle aspect-[4/3]">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDfWesV-98WrlygtTugJvWNGY9JHwnhRnWWgGK5cNOdrMiMXZ7d95USOn-Ja6vxTq15mvxHL29n16eznCfvCCWUV9FDXtdqw-NWNvy2W4K3Tzm14szgwrwdZQCOa5si2Fcm38id2hSBeEiXrUa-S_jb31no6agYa1ZBc6l2_nZ55z9OYts0A5t6eHnMpeLL2Xbvowfp19OQXihWQsWSXiyVieZxn-JrXGGq0hsDpWqJtgwL7ee14tM4sbgaSA" alt="Laboratory report under a magnifying glass beside a prescription" class="w-full h-full object-cover jane-card-img" data-stitch-original-src="d6b18cfbfc089c53===../../images/module_report_verify.jpg">
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-10 h-10 rounded-control bg-primary-soft flex items-center justify-center shrink-0">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3H14L18 7V21H6V3Z" fill="#EAF4EE" stroke="#1D6B4A" stroke-width="1.8"></path><path d="M9 12H15M9 16H13" stroke="#9A6B16" stroke-width="1.8" stroke-linecap="round"></path></svg>
+                </div>
+                <h3 class="font-headline text-headline-md text-navy">AI Medical Report Verification</h3>
+              </div>
+              <p class="text-body-sm text-secondary-text">Review lab values alongside a follow-up prescription to spot relationships and unclear items.</p>
+            </div>
+            <a href="../report-verification/ReportVerificationDesktop.html" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm bg-primary text-on-primary rounded-control text-label-md hover:bg-primary-hover transition-colors duration-control ease-control self-start">
+              <span>Open</span>
+              <span class="material-symbols-outlined text-body-md transition-transform duration-control ease-control group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- Module 4: Monitoring -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group bg-surface/90 border border-border rounded-card p-gutter-lg jane-shadow jane-card-hover flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="rounded-control overflow-hidden border border-border bg-surface-subtle aspect-[4/3]">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDp4BkP2w4FgFfw4FDnuoIBmG9geqInMDO0P29iDMn53cxmKwjTNMRHUN9Yqa1H4G7VCvV4DKIUGSCaZ-hUhExbXCHFL-8IxJ_w3pONtaU5ezk21e6Fp5hL685BL08gDG_E8Uzm0RqCXR92jzr25Y1ll3AJo543uRDsUZ_EPQWmCcTWrUVMsBMuS1OqFm6bipRRGuxEQHMfnlZJVElDPnFIf8Lo--eFPnf0qXdEq7-WVwgjyBqbXhEw8tFL3AZie021" alt="Rising and falling chart lines with calendar markers" class="w-full h-full object-cover jane-card-img" data-stitch-original-src="c371b005adf3d77d===../../images/module_health_monitoring.jpg">
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-10 h-10 rounded-control bg-primary-soft flex items-center justify-center shrink-0">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" fill="#EAF4EE" stroke="#1D6B4A" stroke-width="1.8"></rect><path d="M6 15L10 11L14 13L18 8" stroke="#9A6B16" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </div>
+                <h3 class="font-headline text-headline-md text-navy">AI Health Monitoring</h3>
+              </div>
+              <p class="text-body-sm text-secondary-text">Track thyroid, kidney, and diabetes test values over time with clean comparison charts.</p>
+            </div>
+            <a href="../health-monitoring/HealthMonitoringDesktop.html" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm bg-primary text-on-primary rounded-control text-label-md hover:bg-primary-hover transition-colors duration-control ease-control self-start">
+              <span>Open</span>
+              <span class="material-symbols-outlined text-body-md transition-transform duration-control ease-control group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- Module 5: Nutrition -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group bg-surface/90 border border-border rounded-card p-gutter-lg jane-shadow jane-card-hover flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="rounded-control overflow-hidden border border-border bg-surface-subtle aspect-[4/3]">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDPPOg0ufO3bFsB0KKSHfMo-EjK-bzVQF9HU5E81GcwhTsTzoELZexk1VCXf7638plpQAejSK7DzrtpCr6BaAMf7Hgc9nMXy7A8bfJbJbPAB4AS1lw9H8Oy6oGDLzmhf11U1Wt3-hNWpxO26NWEMa60p75QFnL49J1cXHJkXL4jN8ABCkRrK8HZ9dW-pPVFlUEhjpt3QBjqBxzACpIWkEDdkr9nVYBttZ-iri3C4PZhBhcjyP7SX_THPg" alt="Colourful balanced plate with fresh vegetables, fruit and grains" class="w-full h-full object-cover jane-card-img" data-stitch-original-src="301a5848ca419a1b===../../images/module_nutrition.jpg">
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-10 h-10 rounded-control bg-primary-soft flex items-center justify-center shrink-0">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#EAF4EE" stroke="#1D6B4A" stroke-width="1.8"></circle><circle cx="12" cy="12" r="4" fill="#FBF4E4" stroke="#9A6B16" stroke-width="1.8"></circle></svg>
+                </div>
+                <h3 class="font-headline text-headline-md text-navy">AI Food &amp; Nutrition Advisor</h3>
+              </div>
+              <p class="text-body-sm text-secondary-text">Get general food guidance tailored to your health notes without strict calorie rules.</p>
+            </div>
+            <a href="../nutrition-advisor/NutritionAdvisorDesktop.html" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm bg-primary text-on-primary rounded-control text-label-md hover:bg-primary-hover transition-colors duration-control ease-control self-start">
+              <span>Open</span>
+              <span class="material-symbols-outlined text-body-md transition-transform duration-control ease-control group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- Module 6: Assistant -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group bg-surface/90 border border-border rounded-card p-gutter-lg jane-shadow jane-card-hover flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="rounded-control overflow-hidden border border-border bg-surface-subtle aspect-[4/3]">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAtwoZCejn17r_JxASFFABh_37z3j_HOZRa-_a2zIcjJdQw00gOnIRUaaoQgsjHJprlP2EcjayW-C8SZ3YnO16SPqZEDSOu74hI0ZmKkRZ0OURkHDA_4hRy-tX7iMDSjwix23nTZSc-UBKidivJtXA3qlOAchObJPIS9Z-1YVItTGh_QZtB4g80uYJjn-pp4K1Y7QdJ9x2HnxqhQ34PxC2yzPbOhcBGUVfgqptVXW4P-4YZcoSqrQEx6Zq0gXidB1aN9-rAuAY" alt="Anime AI medical assistant doctor in emerald-and-gold clinical palette on a plain soft-mint background" class="w-full h-full object-cover object-top jane-card-img" data-stitch-original-src="7b442a56c903aeb8===../../images/module_assistant_doctor_plain.jpg">
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-10 h-10 rounded-control bg-primary-soft flex items-center justify-center shrink-0">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6C4 4.89543 4.89543 4 6 4H18C19.1046 4 20 4.89543 20 6V15C20 16.1046 19.1046 17 18 17H9L4 21V6Z" fill="#EAF4EE" stroke="#1D6B4A" stroke-width="1.8"></path><path d="M9 10H15M9 13H13" stroke="#9A6B16" stroke-width="1.8" stroke-linecap="round"></path></svg>
+                </div>
+                <h3 class="font-headline text-headline-md text-navy">AI Medical Assistant</h3>
+              </div>
+              <p class="text-body-sm text-secondary-text">Ask general health questions in a calm chat interface with clear emergency guidance.</p>
+            </div>
+            <a href="../medical-assistant/MedicalAssistantDesktop.html" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm bg-primary text-on-primary rounded-control text-label-md hover:bg-primary-hover transition-colors duration-control ease-control self-start">
+              <span>Open</span>
+              <span class="material-symbols-outlined text-body-md transition-transform duration-control ease-control group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Three Alternating Image-and-Text Rows -->
+    <section class="py-section-lg bg-surface/70 border-y border-border">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg flex flex-col gap-section-lg">
+        <!-- Row 1: Medicine Comparison -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDTB7HiZXZkoJKu9S7XEc0SOvuLojHJ4beFi6rGUHX9acqFSagfrg-SDbUrV0Z5O9LbHNLyFKGK6EdyXp_L4emukV7UVUVnmbtvAYy9AyT8WCynniOcgnrqQkr2lxfZeKIkhiLf_0kteGCQXOkUiGkDboTPLYciOxPiVtG-oJ-oBa9DMVqqIvaG-sIP1emp2qGcYiO_O4bpKEjizfwJ3K0FVXb1w9roobLscKl01RaNmb4Yro5bXeXf_uJ1NKbmQg" alt="Comparison between a handwritten prescription and a medicine strip" class="w-full rounded-card border border-border jane-shadow aspect-[4/3] object-cover" data-stitch-original-src="2a59910449b38140===../../images/module_medicine_verify.jpg">
+          </div>
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-lg text-navy">Double-check medicine packs against your prescription</h2>
+            <p class="text-body-md text-secondary-text">Upload photos of both the handwritten prescription and the purchased strip or box. JANE 21 extracts the medicine name, strength, and formulation side by side—flagging any unclear handwriting for a pharmacist to confirm.</p>
+            <a href="../medicine-verification/MedicineVerificationDesktop.html" class="inline-flex items-center gap-gutter-xs text-label-lg text-accent hover:underline self-start min-h-[44px]">
+              <span>Try AI Medicine Verification</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Row 2: Report Reading -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 lg:order-2">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDfWesV-98WrlygtTugJvWNGY9JHwnhRnWWgGK5cNOdrMiMXZ7d95USOn-Ja6vxTq15mvxHL29n16eznCfvCCWUV9FDXtdqw-NWNvy2W4K3Tzm14szgwrwdZQCOa5si2Fcm38id2hSBeEiXrUa-S_jb31no6agYa1ZBc6l2_nZ55z9OYts0A5t6eHnMpeLL2Xbvowfp19OQXihWQsWSXiyVieZxn-JrXGGq0hsDpWqJtgwL7ee14tM4sbgaSA" alt="Laboratory report inspected alongside a prescription" class="w-full rounded-card border border-border jane-shadow aspect-[4/3] object-cover" data-stitch-original-src="d6b18cfbfc089c53===../../images/module_report_verify.jpg">
+          </div>
+          <div class="lg:col-span-6 lg:order-1 flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-lg text-navy">Read laboratory reports alongside follow-up notes</h2>
+            <p class="text-body-md text-secondary-text">See extracted test values, units, and printed reference ranges in a clean table. JANE 21 highlights possible relationships and unreadable items without claiming whether a prescription is medically right or wrong.</p>
+            <a href="../report-verification/ReportVerificationDesktop.html" class="inline-flex items-center gap-gutter-xs text-label-lg text-primary font-bold hover:underline self-start min-h-[44px]">
+              <span>Try AI Medical Report Verification</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Row 3: Health Trends -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDp4BkP2w4FgFfw4FDnuoIBmG9geqInMDO0P29iDMn53cxmKwjTNMRHUN9Yqa1H4G7VCvV4DKIUGSCaZ-hUhExbXCHFL-8IxJ_w3pONtaU5ezk21e6Fp5hL685BL08gDG_E8Uzm0RqCXR92jzr25Y1ll3AJo543uRDsUZ_EPQWmCcTWrUVMsBMuS1OqFm6bipRRGuxEQHMfnlZJVElDPnFIf8Lo--eFPnf0qXdEq7-WVwgjyBqbXhEw8tFL3AZie021" alt="Health monitoring trend chart across report dates" class="w-full rounded-card border border-border jane-shadow aspect-[4/3] object-cover" data-stitch-original-src="c371b005adf3d77d===../../images/module_health_monitoring.jpg">
+          </div>
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-lg text-navy">Follow changes across repeated lab reports</h2>
+            <p class="text-body-md text-secondary-text">Save periodic thyroid, kidney, and diabetes reports to see whether values increased, decreased, or remained similar—with clear indicators when a reading sits outside the printed range.</p>
+            <a href="../health-monitoring/HealthMonitoringDesktop.html" class="inline-flex items-center gap-gutter-xs text-label-lg text-primary font-bold hover:underline self-start min-h-[44px]">
+              <span>Open AI Health Monitoring</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. How it works 3-step timeline -->
+    <section id="how-it-works" class="py-section-lg">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="text-center max-w-xl mx-auto bg-surface/95 border border-border rounded-card px-gutter-xl py-gutter-lg jane-shadow flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-lg text-navy">How JANE 21 works</h2>
+          <p class="text-body-md text-secondary-text">Three straightforward steps designed for clarity and human verification.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <div class="bg-surface border border-border rounded-card p-gutter-lg jane-shadow flex flex-col gap-gutter-md">
+            <div class="w-12 h-12 rounded-control bg-primary-soft text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">upload_file</span>
+            </div>
+            <h3 class="font-headline text-headline-md text-navy">1. Upload or ask</h3>
+            <p class="text-body-sm text-secondary-text">Add a clear photo of a skin area, prescription, medicine strip, or lab report, or type a general health question.</p>
+          </div>
+          <div class="bg-surface border border-border rounded-card p-gutter-lg jane-shadow flex flex-col gap-gutter-md">
+            <div class="w-12 h-12 rounded-control bg-accent-soft text-accent flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">document_scanner</span>
+            </div>
+            <h3 class="font-headline text-headline-md text-navy">2. AI reads</h3>
+            <p class="text-body-sm text-secondary-text">JANE 21 organizes visible text, values, and context into structured tables and plain-language notes—flagging anything unclear.</p>
+          </div>
+          <div class="bg-surface border border-border rounded-card p-gutter-lg jane-shadow flex flex-col gap-gutter-md">
+            <div class="w-12 h-12 rounded-control bg-success-bg text-success flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">fact_check</span>
+            </div>
+            <h3 class="font-headline text-headline-md text-navy">3. Review and confirm</h3>
+            <p class="text-body-sm text-secondary-text">Read the educational summary and uncertainty notes, then confirm any medical or medication decision with a clinician or pharmacist.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Safety & Privacy Band on Deep Navy -->
+    <section class="py-section-lg bg-navy text-on-navy">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+          <div class="inline-flex items-center gap-gutter-xs self-start px-gutter-md py-gutter-xs rounded-full bg-navy-soft text-on-navy text-label-sm">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">shield</span>
+            <span>Safety &amp; Privacy First</span>
+          </div>
+          <h2 class="font-headline text-headline-lg text-on-navy">Built to inform clearly, never to replace clinical care</h2>
+          <p class="text-body-md text-on-navy/85 max-w-prose">
+            JANE 21 is an educational prototype. AI can misread handwriting, lighting, or units. Use sample or de-identified documents in this demo, and always confirm decisions with a qualified doctor or pharmacist.
+          </p>
+        </div>
+        <div class="lg:col-span-4 flex lg:justify-end">
+          <a href="../about-safety/AboutSafetyDesktop.html" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm bg-surface text-navy rounded-control text-label-lg hover:bg-primary-soft transition-colors duration-control ease-control">
+            <span>Read About &amp; Safety</span>
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Closing CTA -->
+    <section class="py-section-lg bg-surface/70">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg text-center flex flex-col items-center gap-gutter-md">
+        <h2 class="font-headline text-headline-lg text-navy">Ready to explore a module?</h2>
+        <p class="text-body-md text-secondary-text max-w-xl">See what each of the six JANE 21 tools accepts and how it presents results with clear safety notes.</p>
+        <a href="../modules/ModulesDesktop.html" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-xl py-gutter-sm bg-primary text-on-primary rounded-control text-label-lg hover:bg-primary-hover transition-colors duration-control ease-control">
+          <span>View all six modules</span>
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy text-on-navy border-t border-navy-soft">
+    <div class="max-w-[1200px] mx-auto px-gutter-lg py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDk2S5MbLv6upfLrDljnpX4rpLJTFhOOmeuSns34SWuRAW-vkLp8jkpPGRjl8xVkoCqBL8Y1JAn5Ce6aTbIdzfYA7RPDd-oACdDQSdOZta4pNOOSXg8kLx1_Jgjc4Cn3cKr6zIVHmOEr3l5SO2KQ7Tt8EmDc_WdlHMB4EdumZEKzTYD8XU7gBMI2-2XhFFkcIJs9Sa5smSqKxjaC_Ge3yNZbDM86zZROac1rA6-4Izu0igIfw" alt="JANE 21 logo" class="w-10 h-10 rounded-full object-cover object-top bg-primary-soft border-2 border-accent/60 shrink-0" data-stitch-original-src="bec14aec4cf830e6===../../images/jane21_logo.jpg">
+        <span class="font-headline text-headline-md text-on-navy">JANE 21</span>
+      </div>
+      <p class="text-body-sm text-on-navy/90 max-w-2xl">
+        JANE 21 gives general information only. It is not a diagnosis or medical advice. Confirm with a doctor or pharmacist. In an emergency, seek urgent medical help.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      var btn = document.getElementById('mobile-menu-btn');
+      var menu = document.getElementById('mobile-menu');
+      if (btn && menu) {
+        btn.addEventListener('click', function() {
+          var isHidden = menu.hasAttribute('hidden');
+          if (isHidden) {
+            menu.removeAttribute('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+          } else {
+            menu.setAttribute('hidden', '');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span><span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span><iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe><span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span></body></html>

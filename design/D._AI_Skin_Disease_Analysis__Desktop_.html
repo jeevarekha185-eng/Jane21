@@ -1,0 +1,504 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Skin Disease Analysis — JANE 21</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ba31e7e6bcb95369===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D6B4A',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#155238',
+        'primary-soft': '#EAF4EE',
+        'navy': '#0E3D2A',
+        'on-navy': '#FFFFFF',
+        'navy-soft': '#1D563F',
+        'accent': '#9A6B16',
+        'on-accent': '#FFFFFF',
+        'accent-soft': '#FBF4E4',
+        'background': '#F6FAF7',
+        'on-background': '#13261E',
+        'surface': '#FFFFFF',
+        'on-surface': '#13261E',
+        'surface-subtle': '#EDF5F0',
+        'border': '#D6E5DC',
+        'secondary-text': '#4D665B',
+        'success': '#1E7A4C',
+        'success-bg': '#E8F5EE',
+        'warning': '#8A5A00',
+        'warning-bg': '#FFF4DB',
+        'error': '#B42318',
+        'error-bg': '#FDECEA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'control': '10px',
+        'card': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Cormorant"', 'serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-xl': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-xl-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'control': '200ms',
+        'reveal': '500ms',
+      },
+      transitionDelay: {
+        'control': '0ms',
+        'reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'control': 'ease-out',
+        'reveal': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style data-stitch-original-href="a982847a6753433f===../../styles/jane21.css">/* JANE 21 — Purposeful Clinical Motion & Elevation */
+.jane-shadow {
+  box-shadow: 0 4px 20px -2px rgba(14, 61, 42, 0.06);
+}
+.jane-card-hover {
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+}
+.jane-card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px -4px rgba(14, 61, 42, 0.12);
+}
+.jane-card-hover:hover .jane-card-img {
+  transform: scale(1.03);
+}
+.jane-card-img {
+  transition: transform 250ms ease-out;
+}
+
+/* Glassmorphism floating hero cards */
+.jane-glass {
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(214, 229, 220, 0.9);
+  box-shadow: 0 8px 24px -4px rgba(14, 61, 42, 0.10);
+}
+
+/* Keyframes */
+@keyframes janeFadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes janeFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes janeFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes janeFloatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(6px); }
+}
+@keyframes janeScanBeam {
+  0% { top: 6%; opacity: 0.25; }
+  50% { top: 88%; opacity: 0.9; }
+  100% { top: 6%; opacity: 0.25; }
+}
+@keyframes janeBadgePop {
+  0% { transform: scale(0.92); opacity: 0.7; }
+  60% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes janeChartDraw {
+  from { stroke-dashoffset: 600; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes janeTypingDot {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+  40% { transform: translateY(-4px); opacity: 1; }
+}
+@keyframes janeDragPulse {
+  0%, 100% { border-color: #1D6B4A; background-color: #EAF4EE; }
+  50% { border-color: #9A6B16; background-color: #FBF4E4; }
+}
+
+.anim-fade-up { animation: janeFadeUp 500ms ease-out both; }
+.anim-fade-up-delay { animation: janeFadeUp 500ms ease-out 120ms both; }
+.anim-fade-in { animation: janeFadeIn 550ms ease-out both; }
+.anim-float { animation: janeFloat 4.5s ease-in-out infinite; }
+.anim-float-slow { animation: janeFloatSlow 5.2s ease-in-out infinite; }
+.anim-scan-beam { animation: janeScanBeam 2.4s ease-in-out infinite; }
+.anim-badge-pop { animation: janeBadgePop 420ms ease-out both; }
+.anim-chart-draw {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 0;
+  animation: janeChartDraw 900ms ease-out both;
+}
+.anim-dot-1 { animation: janeTypingDot 1.2s ease-in-out infinite; }
+.anim-dot-2 { animation: janeTypingDot 1.2s ease-in-out 0.18s infinite; }
+.anim-dot-3 { animation: janeTypingDot 1.2s ease-in-out 0.36s infinite; }
+.anim-drag-pulse { animation: janeDragPulse 1.4s ease-in-out infinite; }
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .anim-fade-up,
+  .anim-fade-up-delay,
+  .anim-fade-in,
+  .anim-float,
+  .anim-float-slow,
+  .anim-scan-beam,
+  .anim-badge-pop,
+  .anim-chart-draw,
+  .anim-dot-1,
+  .anim-dot-2,
+  .anim-dot-3,
+  .anim-drag-pulse,
+  .jane-card-hover,
+  .jane-card-img {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+</style>
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+
+  <!-- Shared Header -->
+  <header class="sticky top-0 z-40 bg-surface/95 border-b border-border">
+    <div class="max-w-[1200px] mx-auto px-gutter-lg h-[72px] flex items-center justify-between gap-gutter-lg">
+      <a href="../home/HomeDesktop.html" class="inline-flex items-center gap-gutter-sm rounded-control p-gutter-xs" aria-label="JANE 21 Home">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDk2S5MbLv6upfLrDljnpX4rpLJTFhOOmeuSns34SWuRAW-vkLp8jkpPGRjl8xVkoCqBL8Y1JAn5Ce6aTbIdzfYA7RPDd-oACdDQSdOZta4pNOOSXg8kLx1_Jgjc4Cn3cKr6zIVHmOEr3l5SO2KQ7Tt8EmDc_WdlHMB4EdumZEKzTYD8XU7gBMI2-2XhFFkcIJs9Sa5smSqKxjaC_Ge3yNZbDM86zZROac1rA6-4Izu0igIfw" alt="JANE 21 logo" class="w-11 h-11 rounded-full object-cover object-top bg-primary-soft border-2 border-accent/60 shrink-0" data-stitch-original-src="bec14aec4cf830e6===../../images/jane21_logo.jpg">
+        <span class="font-headline text-headline-md text-navy">JANE 21</span>
+      </a>
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-sm">
+        <a href="../home/HomeDesktop.html" class="min-h-[44px] px-gutter-md inline-flex items-center rounded-control text-label-md text-on-surface hover:bg-surface-subtle">Home</a>
+        <a href="../modules/ModulesDesktop.html" class="min-h-[44px] px-gutter-md inline-flex items-center rounded-control text-label-md text-primary bg-primary-soft">Modules</a>
+        <a href="../about-safety/AboutSafetyDesktop.html" class="min-h-[44px] px-gutter-md inline-flex items-center rounded-control text-label-md text-on-surface hover:bg-surface-subtle">About and Safety</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 py-gutter-xl bg-cover bg-center bg-no-repeat bg-fixed" style="background-image: url(&#39;https://lh3.googleusercontent.com/aida/ALJJyrBZhd1Z4aQeYnzfjSGG6YU6h_EFdrshgRylCvuaXN_Ak5psYjE95d3y1qppDdevfO8M16BwnltOY0h2q6YWTP8R1aRq8yd6-29wHDxqSY6iZShr16atN5tKJGuKDJpYcXzAQ-IAFLBKs6uAQEef_iO5PIiIi85qquYMHBmYdUJn52f12CPMFhfVHQV3Wbv8Wzb1TSlIK_uzcv40o7bUOGbExmAAXVdRwzueYUI0urP_Zv4BxGNWeML3&#39;);" data-stitch-original-style="be2d17aa4fcf364a===../../uploads/download-43-2a7ffd.jpg">
+    <div class="max-w-[1200px] mx-auto px-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Breadcrumb + Title + Compact Illustrated Banner -->
+      <div class="bg-surface border border-border rounded-card p-gutter-lg jane-shadow grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+        <div class="lg:col-span-9 flex flex-col gap-gutter-xs">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs text-body-sm text-secondary-text">
+            <a href="../home/HomeDesktop.html" class="text-accent hover:underline">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="../modules/ModulesDesktop.html" class="text-accent hover:underline">Modules</a>
+            <span aria-hidden="true">/</span>
+            <span>AI Skin Disease Analysis</span>
+          </nav>
+          <h1 class="font-headline text-headline-xl-mobile lg:text-headline-xl text-navy">AI Skin Disease Analysis</h1>
+          <p class="text-body-md text-secondary-text">Upload one clear skin photo and symptom notes to review possible explanations, general care, and warning signs.</p>
+        </div>
+        <div class="lg:col-span-3 flex lg:justify-end">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4tVbIuG85ESwFmQSD7fi-ANGVCWIgtBzTVGQcnlaubj7O30oSnabWzLeG1XmlhvOlY9zlASVBLFAObYPBh2e862JamMS21MWcAQiM6T4a5x3MtsND4mqdBkAvwLzIoIxpDu2kmLYtOhzcwPHruXTKtSOB0sQKmZdf8OdIzzyjRLUXoHCLvU3Chdv13B2a6t8hLW7-cjbywXAtvEfIRLuIcZn5GXpAncXmD1DNUpb3y_YZRgIUEEUs" alt="Phone camera scanning a healthy forearm" class="w-48 h-28 object-cover rounded-control border border-border" data-stitch-original-src="469c461bb2de0962===../../images/module_skin_scan.jpg">
+        </div>
+      </div>
+
+      <!-- Interactive State Preview Switcher -->
+      <div class="bg-surface border border-border rounded-control p-gutter-sm flex flex-wrap items-center gap-gutter-xs" role="region" aria-label="Module UI state switcher">
+        <span class="text-label-sm text-secondary-text px-gutter-sm">Preview state:</span>
+        <button type="button" data-state="success" class="state-btn min-h-[36px] px-gutter-md rounded-control text-label-sm bg-primary text-on-primary">Success (Sample)</button>
+        <button type="button" data-state="empty" class="state-btn min-h-[36px] px-gutter-md rounded-control text-label-sm bg-surface-subtle text-navy">Empty</button>
+        <button type="button" data-state="dragover" class="state-btn min-h-[36px] px-gutter-md rounded-control text-label-sm bg-surface-subtle text-navy">Drag-over</button>
+        <button type="button" data-state="loading" class="state-btn min-h-[36px] px-gutter-md rounded-control text-label-sm bg-surface-subtle text-navy">Loading</button>
+        <button type="button" data-state="uncertain" class="state-btn min-h-[36px] px-gutter-md rounded-control text-label-sm bg-surface-subtle text-navy">Uncertain / Blurry</button>
+        <button type="button" data-state="invalid" class="state-btn min-h-[36px] px-gutter-md rounded-control text-label-sm bg-surface-subtle text-navy">File &gt;8MB / Invalid</button>
+        <button type="button" data-state="error" class="state-btn min-h-[36px] px-gutter-md rounded-control text-label-sm bg-surface-subtle text-navy">Service Error</button>
+      </div>
+
+      <!-- Main 2-Column Workspace: Inputs Left, Results Right -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left Column: Photo Upload & Symptom Fields -->
+        <section class="lg:col-span-5 bg-surface border border-border rounded-card p-gutter-lg jane-shadow flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-navy">1. Photo &amp; symptoms</h2>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-soft text-primary text-label-sm">Sample</span>
+          </div>
+
+          <!-- Upload Tips -->
+          <div class="bg-surface-subtle rounded-control p-gutter-md flex flex-wrap gap-gutter-md text-body-sm text-secondary-text">
+            <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">wb_sunny</span>Good light</span>
+            <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">center_focus_strong</span>In focus</span>
+            <span class="inline-flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">crop</span>Only affected area</span>
+          </div>
+
+          <!-- Upload Dropzone (Empty / Drag-over / Invalid) -->
+          <div id="upload-empty" hidden class="border-2 border-dashed border-border rounded-control p-gutter-xl text-center flex flex-col items-center gap-gutter-sm bg-background">
+            <span class="material-symbols-outlined text-primary text-headline-xl" aria-hidden="true">add_a_photo</span>
+            <p class="text-label-md text-navy">Drag and drop skin photo here</p>
+            <p class="text-body-sm text-secondary-text">JPG, PNG or WEBP up to 8 MB</p>
+            <button type="button" class="min-h-[44px] px-gutter-md bg-surface border border-border rounded-control text-label-md text-primary hover:bg-primary-soft">Choose photo</button>
+          </div>
+
+          <div id="upload-dragover" hidden class="border-2 border-dashed rounded-control p-gutter-xl text-center flex flex-col items-center gap-gutter-sm anim-drag-pulse">
+            <span class="material-symbols-outlined text-accent text-headline-xl" aria-hidden="true">cloud_upload</span>
+            <p class="text-label-md text-navy">Drop photo to attach</p>
+            <p class="text-body-sm text-secondary-text">Release to preview</p>
+          </div>
+
+          <!-- Image Selected Preview (with scanning beam during loading) -->
+          <div id="upload-preview" class="flex flex-col gap-gutter-sm">
+            <div class="relative rounded-control overflow-hidden border border-border bg-surface-subtle">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4tVbIuG85ESwFmQSD7fi-ANGVCWIgtBzTVGQcnlaubj7O30oSnabWzLeG1XmlhvOlY9zlASVBLFAObYPBh2e862JamMS21MWcAQiM6T4a5x3MtsND4mqdBkAvwLzIoIxpDu2kmLYtOhzcwPHruXTKtSOB0sQKmZdf8OdIzzyjRLUXoHCLvU3Chdv13B2a6t8hLW7-cjbywXAtvEfIRLuIcZn5GXpAncXmD1DNUpb3y_YZRgIUEEUs" alt="Sample skin area preview on forearm" class="w-full h-48 object-cover" data-stitch-original-src="469c461bb2de0962===../../images/module_skin_scan.jpg">
+              <div id="scan-beam" hidden class="absolute left-0 right-0 h-1 bg-accent shadow-md anim-scan-beam"></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span class="text-body-sm text-secondary-text">sample_forearm_area.jpg (1.4 MB)</span>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" class="min-h-[44px] px-gutter-md rounded-control border border-border text-label-sm text-primary hover:bg-primary-soft">Replace</button>
+                <button type="button" class="min-h-[44px] px-gutter-md rounded-control border border-border text-label-sm text-error hover:bg-error-bg">Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Invalid File / Missing Field Alert -->
+          <div id="invalid-alert" hidden role="alert" class="p-gutter-md rounded-control bg-error-bg border border-error/25 text-error flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined shrink-0" aria-hidden="true">error</span>
+            <div class="text-body-sm">
+              <p class="font-medium">File exceeds 8 MB or unsupported format</p>
+              <p>Please upload a JPG, PNG, or WEBP photo under 8 MB and fill in the duration field.</p>
+            </div>
+          </div>
+
+          <!-- Symptom Fields -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="text-label-md text-navy">Duration</span>
+              <input type="text" value="4 days" class="min-h-[44px] px-gutter-md bg-surface border border-border rounded-control text-body-md focus:border-accent focus:ring-2 focus:ring-accent/20">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="text-label-md text-navy">Itching</span>
+              <select class="min-h-[44px] px-gutter-md bg-surface border border-border rounded-control text-body-md focus:border-accent focus:ring-2 focus:ring-accent/20">
+                <option>Mild</option>
+                <option>None</option>
+                <option>Moderate</option>
+                <option>Severe</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="text-label-md text-navy">Redness</span>
+              <select class="min-h-[44px] px-gutter-md bg-surface border border-border rounded-control text-body-md focus:border-accent focus:ring-2 focus:ring-accent/20">
+                <option>Moderate</option>
+                <option>None</option>
+                <option>Mild</option>
+                <option>Marked</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="text-label-md text-navy">Pain or warmth</span>
+              <select class="min-h-[44px] px-gutter-md bg-surface border border-border rounded-control text-body-md focus:border-accent focus:ring-2 focus:ring-accent/20">
+                <option>None</option>
+                <option>Mild tenderness</option>
+                <option>Painful</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="text-label-md text-navy">Other observations</span>
+            <textarea rows="2" class="p-gutter-md bg-surface border border-border rounded-control text-body-md focus:border-accent focus:ring-2 focus:ring-accent/20">Appeared after gardening outdoors; no fever.</textarea>
+          </label>
+
+          <button type="button" class="w-full min-h-[44px] px-gutter-lg bg-primary text-on-primary rounded-control text-label-lg hover:bg-primary-hover inline-flex items-center justify-center gap-gutter-sm">
+            <span class="material-symbols-outlined" aria-hidden="true">biotech</span>
+            <span>Analyse</span>
+          </button>
+        </section>
+
+        <!-- Right Column: Results & States -->
+        <section class="lg:col-span-7 flex flex-col gap-gutter-md">
+
+          <!-- Empty State -->
+          <div id="result-empty" hidden class="bg-surface border border-border rounded-card p-gutter-xl jane-shadow text-center flex flex-col items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4tVbIuG85ESwFmQSD7fi-ANGVCWIgtBzTVGQcnlaubj7O30oSnabWzLeG1XmlhvOlY9zlASVBLFAObYPBh2e862JamMS21MWcAQiM6T4a5x3MtsND4mqdBkAvwLzIoIxpDu2kmLYtOhzcwPHruXTKtSOB0sQKmZdf8OdIzzyjRLUXoHCLvU3Chdv13B2a6t8hLW7-cjbywXAtvEfIRLuIcZn5GXpAncXmD1DNUpb3y_YZRgIUEEUs" alt="Skin scan illustration" class="w-40 h-28 object-cover rounded-control border border-border" data-stitch-original-src="469c461bb2de0962===../../images/module_skin_scan.jpg">
+            <h2 class="font-headline text-headline-md text-navy">Ready to review a skin concern</h2>
+            <p class="text-body-md text-secondary-text max-w-md">Upload one clear, well-lit photo and add your symptom details on the left, then select Analyse.</p>
+          </div>
+
+          <!-- Loading State (No fake percentages) -->
+          <div id="result-loading" hidden class="bg-surface border border-border rounded-card p-gutter-lg jane-shadow flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm text-primary">
+              <span class="material-symbols-outlined" aria-hidden="true">hourglass_top</span>
+              <h2 class="font-headline text-headline-md text-navy">Reading your image… this can take a little while</h2>
+            </div>
+            <div class="flex flex-col gap-gutter-sm animate-pulse">
+              <div class="h-5 bg-surface-subtle rounded-sm w-1/3"></div>
+              <div class="h-4 bg-surface-subtle rounded-sm w-full"></div>
+              <div class="h-4 bg-surface-subtle rounded-sm w-5/6"></div>
+              <div class="h-24 bg-surface-subtle rounded-control w-full mt-gutter-sm"></div>
+            </div>
+          </div>
+
+          <!-- Uncertain / Blurry State -->
+          <div id="result-uncertain" hidden class="bg-surface border border-border rounded-card p-gutter-lg jane-shadow flex flex-col gap-gutter-md">
+            <div class="p-gutter-md rounded-control bg-warning-bg border border-warning/25 text-warning flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined shrink-0" aria-hidden="true">warning</span>
+              <div>
+                <h2 class="font-headline text-headline-md text-warning">Blurry or low-light photo — please take a clearer photo</h2>
+                <p class="text-body-sm text-warning">Surface texture and border details are not sharp enough for a reliable visual summary. Retake in bright, even natural light.</p>
+              </div>
+            </div>
+            <button type="button" class="self-start min-h-[44px] px-gutter-lg bg-primary text-on-primary rounded-control text-label-md">Upload a clearer photo</button>
+          </div>
+
+          <!-- Service / API / Offline Error State -->
+          <div id="result-error" hidden class="bg-surface border border-border rounded-card p-gutter-lg jane-shadow flex flex-col gap-gutter-md">
+            <div class="p-gutter-md rounded-control bg-error-bg border border-error/25 text-error flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined shrink-0" aria-hidden="true">cloud_off</span>
+              <div>
+                <h2 class="font-headline text-headline-md text-error">AI service unavailable</h2>
+                <p class="text-body-sm text-error">Could not reach the analysis service (check internet connection or AI API key configuration). No data was lost.</p>
+              </div>
+            </div>
+            <button type="button" class="self-start min-h-[44px] px-gutter-lg bg-primary text-on-primary rounded-control text-label-md inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">refresh</span>
+              <span>Try again</span>
+            </button>
+          </div>
+
+          <!-- Success Result (Sample) -->
+          <div id="result-success" class="flex flex-col gap-gutter-md anim-fade-up">
+            <div class="bg-surface border border-border rounded-card p-gutter-lg jane-shadow flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-bg text-success text-label-sm anim-badge-pop">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span>
+                  <span>Preliminary summary ready • Sample</span>
+                </span>
+                <span class="text-body-sm text-secondary-text">Educational only — not a diagnosis</span>
+              </div>
+
+              <div>
+                <h2 class="font-headline text-headline-md text-navy mb-gutter-xs">What is visible</h2>
+                <p class="text-body-md text-on-surface">A localized pink-to-red patch on the outer forearm with mildly raised edges, dry surface texture, and no visible open blisters or pus.</p>
+              </div>
+
+              <div class="border-t border-border pt-gutter-md">
+                <h3 class="font-headline text-headline-md text-navy mb-gutter-xs">Possible explanations (not ranked as a diagnosis)</h3>
+                <ul class="list-disc pl-gutter-lg text-body-md text-secondary-text flex flex-col gap-gutter-xs">
+                  <li><strong>Contact irritation or allergic contact reaction:</strong> Often follows contact with plants, soaps, or outdoor materials.</li>
+                  <li><strong>Mild localized eczema / dermatitis:</strong> Can cause dry, itchy, pink patches that flare intermittently.</li>
+                  <li><strong>Superficial fungal patch:</strong> Sometimes presents with a clearer border and mild scaling.</li>
+                </ul>
+              </div>
+
+              <div class="border-t border-border pt-gutter-md grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="bg-surface-subtle rounded-control p-gutter-md">
+                  <h3 class="font-headline text-headline-md text-navy mb-gutter-xs">General care</h3>
+                  <p class="text-body-sm text-secondary-text">Keep the area clean with lukewarm water, avoid scratching or harsh fragrances, and avoid applying unprescribed steroid creams before a clinician sees it.</p>
+                </div>
+                <div class="bg-error-bg/60 rounded-control p-gutter-md">
+                  <h3 class="font-headline text-headline-md text-error mb-gutter-xs">Warning signs</h3>
+                  <p class="text-body-sm text-error">Rapidly spreading redness, warmth, pus, fever, severe pain, or facial/lip swelling—seek prompt medical care.</p>
+                </div>
+              </div>
+
+              <div class="border-t border-border pt-gutter-md">
+                <h3 class="font-headline text-headline-md text-navy mb-gutter-xs">When to see a professional</h3>
+                <p class="text-body-sm text-secondary-text">Consult a doctor or dermatologist if the patch does not improve within 5–7 days, worsens, or recurs.</p>
+              </div>
+
+              <!-- Uncertainty Note -->
+              <div class="p-gutter-md rounded-control bg-warning-bg border border-warning/25 text-warning flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined shrink-0 mt-0.5" aria-hidden="true">warning</span>
+                <p class="text-body-sm"><strong>Uncertainty note:</strong> A single photo cannot show deeper skin layers or confirm an infection vs. irritation. Treat this as educational context only.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Safety Notice Below Results -->
+          <div role="note" class="p-gutter-md rounded-control bg-primary-soft border border-border text-navy flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary shrink-0 mt-0.5" aria-hidden="true">shield</span>
+            <p class="text-body-sm">JANE 21 does not provide a medical diagnosis or prescribe treatments. Confirm any skin concern with a qualified healthcare professional.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-navy text-on-navy border-t border-navy-soft">
+    <div class="max-w-[1200px] mx-auto px-gutter-lg py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+      <span class="font-headline text-headline-md text-on-navy">JANE 21</span>
+      <p class="text-body-sm text-on-navy/90 max-w-2xl">
+        JANE 21 gives general information only. It is not a diagnosis or medical advice. Confirm with a doctor or pharmacist. In an emergency, seek urgent medical help.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      var btns = document.querySelectorAll('.state-btn');
+      var panels = {
+        empty: ['upload-empty', 'result-empty'],
+        dragover: ['upload-dragover', 'result-empty'],
+        loading: ['upload-preview', 'scan-beam', 'result-loading'],
+        uncertain: ['upload-preview', 'result-uncertain'],
+        invalid: ['upload-empty', 'invalid-alert', 'result-empty'],
+        error: ['upload-preview', 'result-error'],
+        success: ['upload-preview', 'result-success']
+      };
+      var allIds = ['upload-empty', 'upload-dragover', 'upload-preview', 'scan-beam', 'invalid-alert', 'result-empty', 'result-loading', 'result-uncertain', 'result-error', 'result-success'];
+
+      function setState(state) {
+        allIds.forEach(function(id) {
+          var el = document.getElementById(id);
+          if (el) el.setAttribute('hidden', '');
+        });
+        (panels[state] || panels.success).forEach(function(id) {
+          var el = document.getElementById(id);
+          if (el) el.removeAttribute('hidden');
+        });
+        btns.forEach(function(b) {
+          if (b.getAttribute('data-state') === state) {
+            b.className = 'state-btn min-h-[36px] px-gutter-md rounded-control text-label-sm bg-primary text-on-primary';
+          } else {
+            b.className = 'state-btn min-h-[36px] px-gutter-md rounded-control text-label-sm bg-surface-subtle text-navy';
+          }
+        });
+      }
+      btns.forEach(function(b) {
+        b.addEventListener('click', function() { setState(b.getAttribute('data-state')); });
+      });
+    })();
+  </script>
+
+
+</body></html>
